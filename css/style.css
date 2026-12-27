@@ -133,7 +133,7 @@ a:hover { text-decoration-thickness: 2px; }
 .steps { margin: 0; padding-left: 1.5rem; max-width: var(--text-width); }
 .steps li { margin-bottom: 0.6rem; }
 .steps li::marker { color: var(--slate); }
-.steps strong { color: var(--navy); font-weight: 500; }
+.detail strong { color: var(--navy); font-weight: 500; }
 figure { margin: 2rem 0 0; }
 figure img { width: 100%; }
 figure video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--navy); }
@@ -143,7 +143,8 @@ figcaption p { margin: 0; color: var(--text); font-size: 1.125rem; }
 .figure-pair, .gallery { display: grid; gap: 1.5rem; }
 .figure-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
-.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.gallery figure { margin: 0; }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--pale); }
 .back-link { padding: 1rem 0 4.5rem; }
 
 /* ---------- Footer ---------- */
