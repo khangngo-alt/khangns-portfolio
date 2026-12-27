@@ -131,6 +131,7 @@ a:hover { text-decoration-thickness: 2px; }
 .detail h2 { margin-bottom: 1rem; font-size: 1.875rem; }
 figure { margin: 2rem 0 0; }
 figure img { width: 100%; }
+figure video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--navy); }
 figcaption { margin-top: 0.5rem; color: var(--slate); font-size: 1rem; }
 .figure-pair, .gallery { display: grid; gap: 1.5rem; }
 .figure-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
