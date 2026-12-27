@@ -150,6 +150,22 @@ figcaption p { margin: 0; color: var(--text); font-size: 1.125rem; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--pale); }
 .back-link { padding: 1rem 0 4.5rem; }
 
+/* ---------- Gallery photo viewer ---------- */
+.zoom { display: block; cursor: zoom-in; }
+.zoom:hover img { border-color: var(--navy); }
+.viewer { width: 100%; max-width: none; height: 100dvh; max-height: none; margin: 0; padding: 0; border: 0; background: var(--navy); color: var(--white); }
+.viewer[open] { display: flex; flex-direction: column; }
+.viewer-bar { display: flex; align-items: center; gap: 0.75rem; padding: 0.75rem 1.25rem; }
+.viewer-bar p { flex: 1; max-width: none; margin: 0; font-size: 1rem; line-height: 1.3; }
+.viewer-zoom { min-width: 6.75rem; }
+.viewer-bar button { flex: none; padding: 0.4rem 1rem; border: 1px solid var(--white); background: none; color: var(--white); font: inherit; cursor: pointer; }
+.viewer-bar button:hover { background: var(--white); color: var(--navy); }
+.viewer-stage { display: flex; flex: 1; min-height: 0; overflow: auto; padding: 0 1.25rem 1.25rem; }
+.viewer-stage img { width: 100%; height: 100%; object-fit: contain; cursor: zoom-in; }
+.is-zoomed .viewer-stage { display: block; padding: 0; }
+.is-zoomed .viewer-stage img { width: max(200%, 60rem); max-width: none; height: auto; cursor: zoom-out; }
+html:has(.viewer[open]) { overflow: hidden; }
+
 /* ---------- Footer ---------- */
 .site-footer { padding: 3.5rem 0; background: var(--navy); color: var(--pale); }
 .site-footer h2 { margin-bottom: 1rem; color: var(--white); }
