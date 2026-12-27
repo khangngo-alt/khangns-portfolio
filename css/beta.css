@@ -337,6 +337,7 @@ html:not(.js) .moves { display: none; }
   .js .gym { position: static; flex: 1; min-height: 0; height: auto; }
   .js .notes { position: relative; width: min(100% - 2rem, 34rem); height: 9.5rem; margin: -2.5rem auto 0; }
   .js .note { padding: 0.8rem; }
+  @media (max-width: 30rem) { .js .notes { height: 12.75rem; margin-top: -1.5rem; } }
   .js .note:has(.ph).is-on { display: grid; grid-template-columns: 8.5rem 1fr; grid-template-rows: auto 1fr; gap: 0 0.9rem; }
   .js .note .ph { grid-row: 1 / 3; aspect-ratio: 1; }
   .js .note .ph + h3 { margin-top: 0; }
