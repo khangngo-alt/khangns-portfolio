@@ -27,7 +27,6 @@ Search the project for `EDIT:` to find each editable part.
 
 The header and footer are repeated in every page, so use your editor's find and replace across the whole folder for these:
 
-- `you@example.com` (it appears twice in each footer)
 - `<a href="#">Résumé</a>`: add `resume.pdf` to the main folder, then use `resume.pdf` in the pages in the main folder, and `../resume.pdf` in the project pages
 
 Delete the line for any link you don't want.
