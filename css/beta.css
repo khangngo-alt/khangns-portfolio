@@ -170,7 +170,7 @@ html.has-page { overflow: hidden; }
 .back { flex: none; padding: 0.4rem 1rem; border: 1px solid; border-radius: 2rem; font-size: 0.875rem; font-weight: 600; text-decoration: none; }
 .back:hover { text-decoration: underline; }
 .js [data-tabs] [role="tabpanel"]:not(.is-on) { display: none; }
-html:not(.js) :is([data-tablist]:not(.wall), .dock) { display: none; }
+html:not(.js) :is([data-tablist], .dock) { display: none; }
 
 /* Computer: a desktop with windows */
 .page-computer { background: linear-gradient(rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem, linear-gradient(90deg, rgb(255 255 255 / 0.07) 1px, transparent 1px) 0 0 / 2.5rem 2.5rem, #3d5488; }
@@ -283,27 +283,63 @@ html:not(.js) :is([data-tablist]:not(.wall), .dock) { display: none; }
 .placard h3 { font-size: 0.875rem; }
 .placard p { color: var(--quiet); font-size: 0.8125rem; line-height: 1.4; }
 
-/* Chalk bag: climbing wall */
-.page-chalkbag .page-bar { background: #dcc79f; }
-.page-chalkbag { background: radial-gradient(circle, #98845f 2.5px, transparent 3px) 0 0 / 3.5rem 3.5rem, linear-gradient(90deg, #cbb48b 2px, transparent 2px) 0 0 / 28rem 100%, #dcc79f; color: #2f2614; }
-.climb { flex: 1; display: grid; grid-template-columns: minmax(0, 1.5fr) minmax(0, 1fr); align-items: center; gap: 2rem; width: 100%; max-width: 76rem; margin: 0 auto; padding: 1rem 2rem 2rem; }
-.wall { position: relative; align-self: stretch; min-height: 34rem; }
-.route { position: absolute; inset: 0; width: 100%; height: 100%; }
-.route path { fill: none; stroke: #fff; stroke-width: 3; stroke-dasharray: 3 10; stroke-linecap: round; vector-effect: non-scaling-stroke; }
-.hold { position: absolute; width: 7rem; padding: 0; border: 0; background: none; transform: translate(-50%, -50%); transition: transform 0.2s; }
-.hold svg { display: block; filter: drop-shadow(0 7px 4px rgb(60 45 15 / 0.4)); }
-.hold path { fill: var(--burgundy); }
-.hold circle { fill: rgb(0 0 0 / 0.35); }
-.h2 path { fill: var(--steel); } .h3 path { fill: var(--gold); } .h4 path { fill: #56805f; } .h5 path { fill: var(--navy); }
-.hold:hover { transform: translate(-50%, -50%) scale(1.1); }
-.hold[aria-selected="true"] path { stroke: #fff; stroke-width: 5; }
-.hold[aria-selected="true"] { transform: translate(-50%, -50%) scale(1.15); }
-.note { padding: 1rem 1rem 1.5rem; background: #fff; box-shadow: 0 14px 28px rgb(60 45 15 / 0.3); }
-.js .note { transform: rotate(1.5deg); }
+/* Chalk bag: a gym wall. The burgundy climb is the one you can tap. */
+.page-chalkbag { overflow: hidden; background: #dcc79f; color: #2f2614; }
+.page-chalkbag .page-bar { position: relative; z-index: 2; background: #dcc79f; }
+.climb { position: relative; flex: 1; min-height: 0; }
+.gym { position: absolute; inset: 0; width: 100%; height: 100%; overflow: visible; font-family: var(--font); }
+.others { stroke: rgb(40 30 10 / 0.3); stroke-width: 1.5; }
+.beta-line { fill: none; stroke: #fff; stroke-width: 4; stroke-linecap: round; stroke-dasharray: 2 13; }
+.beta-line .is-done { stroke-dasharray: none; }
+.route-tags rect { fill: #fff; stroke: var(--burgundy); stroke-width: 2; }
+.route-tags text { fill: var(--burgundy); font-size: 14px; font-weight: 700; }
+.route-hold { cursor: pointer; outline: none; }
+.grip { transition: transform 0.2s; }
+.grip path { fill: #8e1f36; stroke: #4c0f1c; stroke-width: 2.5; }
+.grip .shine { fill: none; stroke: #c4576e; stroke-width: 4; stroke-linecap: round; }
+.grip circle { fill: #4c0f1c; }
+.route-hold:hover .grip { transform: scale(1.12); }
+.route-hold:focus-visible .grip > path:first-child { stroke: #fff; stroke-width: 6; }
+.climber, .puff { pointer-events: none; }
+.limbs { fill: none; stroke: #14182a; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.head { fill: #14182a; }
+.climber .outline { stroke: #fff; stroke-width: 14; }
+.climber .head.outline { stroke-width: 6; }
+.chalk { fill: var(--gold); stroke: #fff; stroke-width: 1.5; }
+.puff { fill: #fff; opacity: 0; }
+.note { padding: 0.9rem 0.9rem 1.1rem; border-radius: 0.9rem; background: #fff; box-shadow: 0 14px 28px rgb(60 45 15 / 0.3); }
 .note + .note { margin-top: 1rem; }
+.note .ph { border-radius: 0.4rem; }
+.note .ph + h3 { margin-top: 0.8rem; }
+.note h3 { margin-bottom: 0.25rem; font-size: 1.25rem; }
 .note .links { margin-top: 0.75rem; }
-.note .ph + h3 { margin-top: 1rem; }
-.note h3 { margin: 0.25rem 0; font-size: 1.25rem; }
+.js .notes { position: absolute; z-index: 1; width: clamp(13rem, 24vw, 19rem); }
+.js .note { display: none; margin: 0; }
+.js .note.is-on { display: block; animation: pop 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); transform-origin: var(--from, 0%) var(--tip, 50%); }
+/* The speech bubble's pointer */
+.js .note::after { content: ""; position: absolute; top: var(--tip, 50%); left: var(--from, 0%); width: 1.4rem; height: 1.4rem; background: #fff; transform: translate(-50%, -50%) rotate(45deg); }
+@keyframes pop { from { opacity: 0; transform: scale(0.6); } }
+.moves { position: absolute; bottom: 1rem; left: 50%; z-index: 1; display: flex; gap: 0.6rem; transform: translateX(-50%); }
+.moves button { min-width: 8rem; min-height: 2.75rem; padding: 0.4rem 1.2rem; border: 2px solid #fff; border-radius: 2rem; background: transparent; color: #fff; font-weight: 600; }
+.moves button[data-move="1"] { background: #fff; color: var(--navy); }
+.moves button:disabled { opacity: 0.4; cursor: default; }
+html:not(.js) .page-chalkbag { overflow: visible; }
+html:not(.js) .gym { position: static; height: 80vh; overflow: hidden; }
+html:not(.js) .notes { max-width: 30rem; margin: 0 auto; padding: 2rem 1.25rem; }
+html:not(.js) .moves { display: none; }
+/* No room beside the climber: the bubble becomes a card under the wall. Must match js/beta.js. */
+@media (max-width: 60rem), (max-aspect-ratio: 5/4) {
+  .js .climb { display: flex; flex-direction: column; }
+  .js .gym { position: static; flex: 1; min-height: 0; height: auto; }
+  .js .notes { position: relative; width: min(100% - 2rem, 34rem); height: 9.5rem; margin: -2.5rem auto 0; }
+  .js .note { padding: 0.8rem; }
+  .js .note:has(.ph).is-on { display: grid; grid-template-columns: 8.5rem 1fr; grid-template-rows: auto 1fr; gap: 0 0.9rem; }
+  .js .note .ph { grid-row: 1 / 3; aspect-ratio: 1; }
+  .js .note .ph + h3 { margin-top: 0; }
+  .js .note h3 { font-size: 1.125rem; }
+  .js .note p { font-size: 0.875rem; line-height: 1.5; }
+  .js .moves { position: static; justify-content: center; margin: 1rem 0; transform: none; }
+}
 
 /* ---------- Smaller screens ---------- */
 @media (max-width: 70rem) {
@@ -349,9 +385,6 @@ html:not(.js) :is([data-tablist]:not(.wall), .dock) { display: none; }
   .gallery { grid-template-columns: 1fr 1fr; gap: 3rem 1.25rem; padding-inline: 1.25rem; align-items: end; }
   .gallery { padding-bottom: 3rem; }
   .sheets { grid-template-columns: minmax(0, 1fr); }
-  .climb { grid-template-columns: minmax(0, 1fr); padding: 0 1.25rem 2rem; }
-  .wall { min-height: 24rem; }
-  .hold { width: 5.5rem; }
 }
 
 /* The desk is shown already built when motion is reduced or the screen is very short */

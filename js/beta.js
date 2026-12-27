@@ -225,6 +225,8 @@ async function sync(withZoom = true) {
   pages.forEach((page) => page.classList.toggle("is-open", page === next || (page === previous && !next)));
   behind.forEach((element) => (element.inert = Boolean(next)));
   document.documentElement.classList.toggle("has-page", Boolean(next));
+  if (next?.id === "chalkbag") startClimb(zoom && !previous ? ZOOM_IN * 1.05 : 0);
+  else stopClimb();
 
   if (next) {
     next.scrollTop = 0;
@@ -286,7 +288,7 @@ document.addEventListener("keydown", (event) => {
 });
 window.addEventListener("popstate", () => sync());
 
-// ---------- Tabs: editor files, film strip, folders and climbing holds ----------
+// ---------- Tabs: editor files, film strip and folders ----------
 for (const group of $$("[data-tabs]")) {
   const list = $("[data-tablist]", group);
   const tabs = $$("[data-tab]", list);
@@ -317,6 +319,213 @@ for (const group of $$("[data-tabs]")) {
   });
   select(tabs[0]);
 }
+
+// ---------- Climber: a stick figure that dynos up the burgundy climb ----------
+const climb = $(".climb");
+const gym = $(".gym");
+const climbNotes = $(".climb .notes");
+const routeHolds = $$(".route-hold");
+const grips = routeHolds.map((hold) => {
+  const { e, f } = hold.transform.baseVal.consolidate().matrix;
+  return { x: e, y: f };
+});
+const TOP = grips.length - 1;
+const MAT = 728; // height of the crash mat in the drawing
+const noteBelow = window.matchMedia("(max-width: 60rem), (max-aspect-ratio: 5/4)"); // must match beta.css
+
+// Each pose lists joints measured from the point being gripped, for a climber facing right:
+// head, shoulders, hips, then elbow and hand twice, then knee and foot twice.
+const POSES = {
+  hang: [0, 34, 0, 52, 0, 98, -15, 27, -8, 2, 15, 27, 8, 2, -11, 126, -9, 156, 12, 124, 8, 153],
+  load: [-25, 41, -30, 59, -44, 97, -21, 30, -8, 2, -10, 34, 8, 2, -13, 101, -28, 131, -20, 113, -40, 143],
+  fly: [-8, 36, -18, 53, -38, 94, -9, 27, 0, 2, -44, 50, -50, 24, -60, 116, -84, 134, -29, 124, -54, 146],
+  cheer: [2, 34, 0, 52, 0, 98, -15, 27, -8, 2, 28, 40, 38, 10, -14, 124, -20, 152, 14, 124, 16, 154],
+  stand: [0, 34, 0, 52, 0, 98, -14, 74, -18, 96, 14, 74, 18, 96, -7, 126, -10, 156, 7, 126, 10, 156],
+  squat: [4, 66, 0, 84, -10, 120, -22, 98, -4, 114, 20, 98, 26, 116, 12, 128, -8, 156, 18, 130, 6, 156],
+};
+const mix = (a, b, t) => a.map((value, index) => value + (b[index] - value) * t);
+const smooth = (t) => t * t * (3 - 2 * t);
+
+// Draws a pose hanging from (x, y). `turn` swings the body around the hands, in radians.
+function drawClimber(pose, { x, y }, facing = 1, turn = 0) {
+  const joint = [];
+  for (let index = 0; index < pose.length; index += 2) {
+    const px = pose[index] * facing;
+    const py = pose[index + 1];
+    joint.push([x + px * Math.cos(turn) - py * Math.sin(turn), y + px * Math.sin(turn) + py * Math.cos(turn)]);
+  }
+  const [head, chest, hips, elbowA, handA, elbowB, handB, kneeA, footA, kneeB, footB] = joint;
+  const line = (...points) => `M${points.map((point) => point.map((n) => n.toFixed(1)).join(" ")).join("L")}`;
+  const limbs = line(handA, elbowA, chest, elbowB, handB) + line(chest, hips) + line(footA, kneeA, hips, kneeB, footB);
+  $$(".limbs", climb).forEach((path) => path.setAttribute("d", limbs));
+  $$(".head", climb).forEach((circle) => circle.setAttribute("transform", `translate(${head})`));
+  $(".chalk", climb).setAttribute("transform", `translate(${hips})`);
+}
+
+const climber = { at: 0, goal: 0, busy: false, run: 0 };
+
+// Calls draw(0 to 1) every frame. Resolves false if the climb was stopped meanwhile.
+function play(duration, draw) {
+  const run = climber.run;
+  return new Promise((resolve) => {
+    let start;
+    requestAnimationFrame(function frame(now) {
+      if (run !== climber.run) return resolve(false);
+      start ??= now;
+      const t = Math.min((now - start) / duration, 1);
+      draw(t);
+      if (t < 1) requestAnimationFrame(frame);
+      else resolve(true);
+    });
+  });
+}
+
+// One dyno: coil, leap along an arc, catch, swing to a stop.
+async function leap(from, to, startPose = POSES.hang) {
+  const facing = Math.sign(to.x - from.x) || 1;
+  const lift = to.y < from.y ? 34 : 60;
+  const coil = startPose === POSES.hang ? POSES.load : POSES.squat;
+  if (!(await play(300, (t) => drawClimber(mix(startPose, coil, smooth(t)), from, facing)))) return false;
+  const flew = await play(430, (t) => {
+    const spot = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t - lift * 4 * t * (1 - t) };
+    drawClimber(mix(coil, POSES.fly, smooth(Math.min(t * 2.5, 1))), spot, facing);
+  });
+  if (!flew) return false;
+  $(".puff", climb).animate(
+    [{ transform: `translate(${to.x}px, ${to.y}px) scale(.4)`, opacity: 0.95 }, { transform: `translate(${to.x}px, ${to.y - 12}px) scale(1.9)`, opacity: 0 }],
+    { duration: 650, easing: "ease-out" },
+  );
+  return play(620, (t) => {
+    const swing = -facing * 0.5 * Math.sin(t * Math.PI * 2.5) * (1 - t) ** 1.5;
+    drawClimber(mix(POSES.fly, POSES.hang, smooth(Math.min(t * 3, 1))), to, facing, swing);
+  });
+}
+
+// Lets go of the top, lands on the mat, then jumps back onto the first hold.
+async function dropToStart() {
+  const from = grips[climber.at];
+  const ground = { x: from.x, y: MAT - 156 };
+  const fall = await play(620, (t) => drawClimber(mix(POSES.cheer, POSES.stand, smooth(t)), { x: from.x, y: from.y + (ground.y - from.y) * t * t }));
+  if (!fall) return false;
+  if (!(await play(160, (t) => drawClimber(mix(POSES.stand, POSES.squat, smooth(t)), ground)))) return false;
+  if (!(await play(260, (t) => drawClimber(mix(POSES.squat, POSES.stand, smooth(t)), ground)))) return false;
+  climber.at = 0;
+  markRoute();
+  return leap(ground, grips[0], POSES.stand);
+}
+
+const moveButtons = $$("[data-move]", climb);
+function markRoute() {
+  $$(".beta-line path", climb).forEach((path, index) => path.classList.toggle("is-done", index < climber.at));
+  routeHolds.forEach((hold, index) => {
+    if (index === climber.at) hold.setAttribute("aria-current", "step");
+    else hold.removeAttribute("aria-current");
+  });
+}
+function markButtons() {
+  moveButtons[0].disabled = climber.goal === 0;
+  moveButtons[1].textContent = climber.goal === TOP ? "Climb again" : "Next move";
+}
+
+function hideNote() {
+  $$(".note", climb).forEach((note) => note.classList.remove("is-on"));
+}
+function placeNote() {
+  const note = $(".note.is-on", climb);
+  if (!note) return;
+  const frame = climb.getBoundingClientRect();
+  const matrix = gym.getScreenCTM();
+  const spot = { x: grips[climber.at].x * matrix.a + matrix.e - frame.left, y: grips[climber.at].y * matrix.d + matrix.f - frame.top };
+  if (noteBelow.matches) {
+    climbNotes.style.left = climbNotes.style.top = "";
+    note.style.setProperty("--from", `${clamp(spot.x - climbNotes.offsetLeft, 24, climbNotes.offsetWidth - 24)}px`);
+    note.style.setProperty("--tip", "0%");
+    return;
+  }
+  // The bubble opens towards the outside of the wall, so it never covers the climb.
+  const right = grips[climber.at].x > 320;
+  const gap = (climber.at === TOP ? 148 : 78) * matrix.a; // the top bubble also clears the holds below it
+  const middle = spot.y + 60 * matrix.d; // level with the climber's chest
+  const top = clamp(middle - note.offsetHeight / 2, 8, frame.height - note.offsetHeight - 16);
+  climbNotes.style.left = `${right ? spot.x + gap : spot.x - gap - climbNotes.offsetWidth}px`;
+  climbNotes.style.top = `${top}px`;
+  note.style.setProperty("--from", right ? "0%" : "100%");
+  note.style.setProperty("--tip", `${clamp(middle - top, 28, note.offsetHeight - 28)}px`);
+}
+function showNote() {
+  hideNote();
+  document.getElementById(`note-${climber.at + 1}`).classList.add("is-on");
+  placeNote();
+}
+
+// Heads for a hold one dyno at a time. A new goal set in mid-air is picked up after the catch.
+async function climbTo(goal, again = false) {
+  climber.goal = goal;
+  markButtons();
+  if (climber.busy) return;
+  if (goal === climber.at) return showNote();
+  hideNote();
+  if (reduced.matches) {
+    climber.at = goal;
+  } else {
+    climber.busy = true;
+    if (again && !(await dropToStart())) return;
+    while (climber.at !== climber.goal) {
+      const from = grips[climber.at];
+      const step = Math.sign(climber.goal - climber.at);
+      if (!(await leap(from, grips[climber.at + step]))) return;
+      climber.at += step;
+      markRoute();
+    }
+    if (climber.at === TOP && !(await play(260, (t) => drawClimber(mix(POSES.hang, POSES.cheer, smooth(t)), grips[TOP])))) return;
+    climber.busy = false;
+  }
+  if (reduced.matches) drawClimber(climber.at === TOP ? POSES.cheer : POSES.hang, grips[climber.at]);
+  markRoute();
+  showNote();
+}
+
+let firstNote = 0;
+function stopClimb() {
+  clearTimeout(firstNote);
+  climber.run += 1; // cancels any leap in progress
+  climber.busy = false;
+}
+function startClimb(delay) {
+  stopClimb();
+  climber.at = climber.goal = 0;
+  hideNote();
+  drawClimber(POSES.hang, grips[0]);
+  markRoute();
+  markButtons();
+  firstNote = setTimeout(() => {
+    if (!climber.busy && climber.at === climber.goal) showNote();
+  }, delay);
+}
+
+routeHolds.forEach((hold, index) => {
+  hold.addEventListener("click", () => climbTo(index));
+  hold.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    climbTo(index);
+  });
+});
+function move(step) {
+  if (step > 0 && climber.goal === TOP) {
+    if (!climber.busy) climbTo(0, true);
+    return;
+  }
+  climbTo(clamp(climber.goal + step, 0, TOP));
+}
+moveButtons.forEach((button) => button.addEventListener("click", () => move(Number(button.dataset.move))));
+climb.addEventListener("keydown", (event) => {
+  const step = { ArrowUp: 1, ArrowRight: 1, ArrowDown: -1, ArrowLeft: -1 }[event.key];
+  if (!step) return;
+  event.preventDefault();
+  if (step < 0 || climber.goal < TOP) move(step);
+});
+window.addEventListener("resize", placeNote);
 
 // ---------- Computer: bring a window to the front ----------
 const dock = $$("[data-window]");
@@ -353,4 +562,5 @@ $("#cal-today").setAttribute("cy", todayCell.getAttribute("y") - 3.5);
 $("#cal-today").setAttribute("visibility", "visible");
 
 draw();
+startClimb(0);
 sync(false);
