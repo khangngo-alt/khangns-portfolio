@@ -120,6 +120,8 @@ a:hover { text-decoration-thickness: 2px; }
 .banner-photo { height: auto; max-height: 38rem; object-position: center bottom; }
 .page-intro { padding: 3.5rem 0 1rem; }
 .page-intro h1 { margin-bottom: 1rem; }
+.title-row { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 1rem 2rem; margin-bottom: 1rem; }
+.title-row h1 { margin: 0; }
 .role { color: var(--slate); }
 .project-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 2.5rem; padding: 2.5rem 0; border-top: 1px solid var(--pale); }
 .project-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
