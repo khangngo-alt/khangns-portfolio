@@ -64,6 +64,8 @@ a:hover { text-decoration-thickness: 2px; }
 }
 .button:hover { background: var(--white); color: var(--navy); }
 
+.button-row { display: flex; flex-wrap: wrap; gap: 1rem; }
+
 /* ---------- Header and menu ---------- */
 .site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--pale); }
 .header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
@@ -72,6 +74,12 @@ a:hover { text-decoration-thickness: 2px; }
 .site-nav li { margin: 0; }
 .site-nav a { display: block; padding: 0.5rem 0; border-bottom: 2px solid transparent; font-size: 1.0625rem; text-decoration: none; }
 .site-nav a:hover, .site-nav a[aria-current] { border-color: var(--navy); }
+.has-submenu { position: relative; }
+.site-nav .submenu { position: absolute; top: 100%; left: -1rem; display: none; min-width: 13rem; padding: 0.5rem 0; border: 1px solid var(--pale); background: var(--white); }
+.has-submenu:hover .submenu, .has-submenu:focus-within .submenu { display: block; }
+.has-submenu.is-dismissed .submenu { display: none; }
+.site-nav .submenu a { padding: 0.5rem 1rem; border: 0; }
+.site-nav .submenu a:hover, .site-nav .submenu a[aria-current] { background: var(--tint); text-decoration: underline; }
 .menu-button { margin-block: 0.6rem; padding: 0.4rem 1rem; border: 1px solid var(--navy); background: none; color: var(--navy); font: inherit; cursor: pointer; }
 
 /* ---------- Home: hero ---------- */
@@ -84,8 +92,8 @@ a:hover { text-decoration-thickness: 2px; }
 /* ---------- Home: project cards ---------- */
 .card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-bottom: 2.5rem; }
 .card { display: flex; flex-direction: column; border: 1px solid var(--pale); background: var(--white); color: var(--text); text-decoration: none; }
-.card:hover { border-color: var(--navy); }
-.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+a.card:hover { border-color: var(--navy); }
+a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
 .card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
 .card-body { padding: 1.25rem; }
 .card p { margin: 0.5rem 0 0; }
@@ -132,6 +140,8 @@ a:hover { text-decoration-thickness: 2px; }
 .facts dt { color: var(--slate); }
 .facts dd { margin: 0; }
 .detail { padding: 1.5rem 0; }
+main > .detail:last-child { padding-bottom: 4.5rem; }
+.detail > .card-grid { margin-bottom: 0; }
 .detail > :last-child, .detail li:last-child { margin-bottom: 0; }
 .detail h2 { margin-bottom: 1rem; font-size: 1.875rem; }
 .detail > h3 { margin: 1.5rem 0 0.5rem; }
@@ -188,6 +198,10 @@ html:has(.viewer[open]) { overflow: hidden; }
   .js .site-nav ul { flex-direction: column; }
   .js .site-nav a { padding: 0.6rem 0; }
   .js .site-nav a[aria-current] { font-weight: 500; border-color: transparent; }
+  /* No hover on phones, so the submenu is always listed under Projects. */
+  .js .site-nav .submenu { position: static; display: block; padding: 0 0 0 1.25rem; border: 0; }
+  .js .site-nav .submenu a { padding: 0.6rem 0; }
+  .js .site-nav .submenu a[aria-current] { background: none; }
 }
 @media (max-width: 44rem) {
   .section { padding: 3.5rem 0; }

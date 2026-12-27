@@ -31,6 +31,18 @@ document.addEventListener("keydown", (event) => {
   }
 });
 
+// Lets Escape hide the Projects submenu until the pointer or keyboard focus leaves it.
+document.querySelectorAll(".has-submenu").forEach((item) => {
+  const reset = () => item.classList.remove("is-dismissed");
+  document.addEventListener("keydown", (event) => {
+    if (event.key === "Escape" && !narrow.matches) item.classList.add("is-dismissed");
+  });
+  item.addEventListener("mouseenter", reset);
+  item.addEventListener("focusin", (event) => {
+    if (!item.contains(event.relatedTarget)) reset();
+  });
+});
+
 // Gallery viewer: opens a photo full screen. Without JavaScript, the link opens the image itself.
 const zoomLinks = document.querySelectorAll("a.zoom");
 if (zoomLinks.length) {

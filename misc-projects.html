@@ -1,0 +1,96 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: browser tab title and search description -->
+  <title>Misc Projects | Khang N Ngo</title>
+  <meta name="description" content="Social media content and other creative projects by Khang N Ngo.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Playfair+Display:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- EDIT: your name -->
+      <a class="site-name" href="index.html">Khang N Ngo</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html">Home</a></li>
+          <li class="has-submenu">
+            <a href="projects.html" aria-current="true">Projects</a>
+            <ul class="submenu">
+              <li><a href="projects.html">Engineering Projects</a></li>
+              <li><a href="misc-projects.html" aria-current="page">Misc Projects</a></li>
+            </ul>
+          </li>
+          <li><a href="index.html#education">Education &amp; Experience</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#awards">Awards &amp; Interests</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <div class="container page-intro">
+      <h1>Misc Projects</h1>
+      <p>Creative work outside of engineering.</p>
+    </div>
+
+    <!-- EDIT: copy an <article> block to add a post. To make a card clickable, change
+         <article class="card"> to <a class="card" href="LINK TO THE POST"> and </article> to </a>. -->
+    <section class="container detail" id="social-media">
+      <h2>Social Media Content</h2>
+      <div class="card-grid">
+          <article class="card">
+            <img src="images/project.svg" alt="" width="800" height="600">
+            <div class="card-body">
+              <h3>Post or Video Title One</h3>
+              <p>Platform, Month Year</p>
+              <p>One sentence about what you made.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="images/project.svg" alt="" width="800" height="600">
+            <div class="card-body">
+              <h3>Post or Video Title Two</h3>
+              <p>Platform, Month Year</p>
+              <p>One sentence about what you made.</p>
+            </div>
+          </article>
+          <article class="card">
+            <img src="images/project.svg" alt="" width="800" height="600">
+            <div class="card-body">
+              <h3>Post or Video Title Three</h3>
+              <p>Platform, Month Year</p>
+              <p>One sentence about what you made.</p>
+            </div>
+          </article>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <h2>Please feel free to reach out!</h2>
+      <!-- EDIT: replace each link. For the résumé, add resume.pdf to the main folder and link to resume.pdf -->
+      <ul>
+        <li><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><a href="https://www.linkedin.com/in/khang-ngo-595923312/">LinkedIn</a></li>
+        <li><a href="https://github.com/khangngo-alt">GitHub</a></li>
+        <li><a href="#">Résumé</a></li>
+      </ul>
+      <p>&copy; Khang N Ngo</p>
+    </div>
+  </footer>
+</body>
+</html>

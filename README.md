@@ -19,16 +19,15 @@ Search the project for `EDIT:` to find each editable part.
 | To change | Edit |
 |---|---|
 | Name, tagline, about, education, experience, skills, awards | `index.html` |
-| The list of projects | `projects.html` |
+| The list of engineering projects | `projects.html` |
+| Social media and other creative work | `misc-projects.html` |
 | One project's page | Its file in `projects/`, such as `projects/sketch-a-quarium.html` |
 | Colours and fonts | The top of `css/style.css` |
 
-The header and footer are repeated in all five pages, so use your editor's find and replace across the whole folder for these:
+The header and footer are repeated in all six pages, so use your editor's find and replace across the whole folder for these:
 
 - `you@example.com` (it appears twice in each footer)
-- `<a href="#">LinkedIn</a>`: replace `#` with your profile address
-- `<a href="#">GitHub</a>`: replace `#` with your profile address
-- `<a href="#">Résumé</a>`: add `resume.pdf` to the main folder, then use `resume.pdf` in `index.html` and `projects.html`, and `../resume.pdf` in the project pages
+- `<a href="#">Résumé</a>`: add `resume.pdf` to the main folder, then use `resume.pdf` in the pages in the main folder, and `../resume.pdf` in the project pages
 
 Delete the line for any link you don't want.
 
