@@ -20,11 +20,12 @@ Search the project for `EDIT:` to find each editable part.
 |---|---|
 | Name, tagline, about, education, experience, skills, awards | `index.html` |
 | The list of engineering projects | `projects.html` |
-| Social media and other creative work | `misc-projects.html` |
-| One project's page | Its file in `projects/`, such as `projects/sketch-a-quarium.html` |
+| The list of content creation projects | `content-creation.html` |
+| The list of vibe-coded projects | `vibe-coded.html` |
+| One project's page | Its file in `projects/`, `content-creation/` or `vibe-coded/` |
 | Colours and fonts | The top of `css/style.css` |
 
-The header and footer are repeated in all six pages, so use your editor's find and replace across the whole folder for these:
+The header and footer are repeated in every page, so use your editor's find and replace across the whole folder for these:
 
 - `you@example.com` (it appears twice in each footer)
 - `<a href="#">Résumé</a>`: add `resume.pdf` to the main folder, then use `resume.pdf` in the pages in the main folder, and `../resume.pdf` in the project pages
@@ -47,6 +48,8 @@ File names are case-sensitive on GitHub, so `Robot.JPG` and `robot.jpg` are diff
 1. Copy `projects/project-2.html` to a new name, such as `projects/robot-arm.html`, and edit it.
 2. In `projects.html`, copy an `<article class="project-row">` block and point its link at the new page.
 3. To feature it on the home page, do the same with a `card` block in `index.html`.
+
+For a content creation or vibe-coded project, do the same in the `content-creation/` or `vibe-coded/` folder, and add its row to `content-creation.html` or `vibe-coded.html`.
 
 ## Publish with GitHub Pages
 

@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- EDIT: browser tab title and search description -->
-  <title>Misc Projects | Khang N Ngo</title>
-  <meta name="description" content="Videos and AI-built projects by Khang N Ngo.">
+  <title>Vibe-Coded Projects | Khang N Ngo</title>
+  <meta name="description" content="Quick AI-built projects by Khang N Ngo, and what each one taught.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Playfair+Display:wght@700&amp;display=swap">
@@ -28,7 +28,8 @@
             <a href="projects.html" aria-current="true">Projects</a>
             <ul class="submenu">
               <li><a href="projects.html">Engineering Projects</a></li>
-              <li><a href="misc-projects.html" aria-current="page">Misc Projects</a></li>
+              <li><a href="content-creation.html">Content Creation Projects</a></li>
+              <li><a href="vibe-coded.html" aria-current="page">Vibe-Coded Projects</a></li>
             </ul>
           </li>
           <li><a href="index.html#education">Education &amp; Experience</a></li>
@@ -40,43 +41,26 @@
   </header>
 
   <main id="main">
+    <!-- EDIT: banner image, heading and introduction -->
+    <img class="banner" src="images/banner.svg" alt="" width="1600" height="600">
     <div class="container page-intro">
-      <h1>Misc Projects</h1>
-      <p>Creative work outside of engineering: videos I make, and quick ideas I build with AI to see what I can learn.</p>
+      <h1>Vibe-Coded Projects</h1>
+      <p>Spontaneous ideas I build quickly with AI. For each one, I sum up what the AI did, how it works, and what I learned.</p>
     </div>
 
-    <!-- EDIT: social media. Copy an <article> block to add another video. -->
-    <section class="container detail" id="social-media">
-      <h2>Social Media Content</h2>
-      <article class="feature">
-        <video controls playsinline preload="none" width="1280" height="720" poster="images/senior-sign-out.jpg" aria-label="BLA Signing Out video">
-          <source src="videos/senior-sign-out.mp4" type="video/mp4">
-          <a href="videos/senior-sign-out.mp4">Download the video (MP4)</a>
-        </video>
-        <div>
-          <h3>BLA Signing Out</h3>
-          <p class="role">Senior project, 2026</p>
-          <p>Before we graduated from Boston Latin Academy, my classmates signed out by writing their names on my camera lens.</p>
-          <p><strong>21K views</strong> on Instagram</p>
-          <a class="button" href="https://www.instagram.com/reel/DZPYVm5uWmD/">Watch on Instagram</a>
-        </div>
-      </article>
-    </section>
-
-    <!-- EDIT: vibe-coded projects. Copy an <article> block to add another. -->
-    <section class="container detail" id="vibe-coded">
-      <h2>Vibe-Coded Projects</h2>
-      <p>Spontaneous ideas I build quickly with AI. For each one, I sum up what the AI did, how it works, and what I learned.</p>
-      <article class="build">
-        <h3>Project Name</h3>
-        <p class="role">Built with AI Tool, Month Year</p>
-        <dl>
-          <div><dt>The idea</dt><dd>What you wanted to make, in a sentence or two.</dd></div>
-          <div><dt>What the AI did</dt><dd>Which parts the AI wrote, and what you asked for or changed.</dd></div>
-          <div><dt>How it works</dt><dd>The main pieces and how they fit together, in plain words.</dd></div>
-          <div><dt>What I learned</dt><dd>What you understand now, and how you could use it in another project.</dd></div>
-        </dl>
-      </article>
+    <!-- EDIT: copy an <article> block to add a project, then point its link at the new page -->
+    <section class="section" aria-label="All projects">
+      <div class="container">
+        <article class="project-row">
+          <img src="images/project.svg" alt="" width="800" height="600">
+          <div>
+            <h2>Project Title One</h2>
+            <p class="role">Built with AI Tool, Month Year</p>
+            <p>One or two sentences about the idea and what it does.</p>
+            <a class="button" href="vibe-coded/project-1.html" aria-label="See details: Project Title One">See details</a>
+          </div>
+        </article>
+      </div>
     </section>
   </main>
 
