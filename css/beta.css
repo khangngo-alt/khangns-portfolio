@@ -295,15 +295,17 @@ html:not(.js) :is([data-tablist], .dock) { display: none; }
 .route-tags text { fill: var(--burgundy); font-size: 14px; font-weight: 700; }
 .route-hold { cursor: pointer; outline: none; }
 .grip { transition: transform 0.2s; }
-.grip path { fill: #8e1f36; stroke: #4c0f1c; stroke-width: 2.5; }
-.grip .shine { fill: none; stroke: #c4576e; stroke-width: 4; stroke-linecap: round; }
-.grip circle { fill: #4c0f1c; }
-.route-hold:hover .grip { transform: scale(1.12); }
-.route-hold:focus-visible .grip > path:first-child { stroke: #fff; stroke-width: 6; }
+.body { fill: #8e1f36; stroke: #4c0f1c; stroke-width: 2.5; stroke-linejoin: round; }
+.scoop { fill: #5a1323; }
+.shine { fill: none; stroke: #c4576e; stroke-width: 4; stroke-linecap: round; }
+.lit { fill: #a63049; }
+.dim { fill: #6e1a2b; }
+.route-hold:hover .grip { transform: scale(1.07); }
+.route-hold:focus-visible .body { stroke: #fff; stroke-width: 6; }
 .climber, .puff { pointer-events: none; }
-.limbs { fill: none; stroke: #14182a; stroke-width: 8; stroke-linecap: round; stroke-linejoin: round; }
+.limbs { fill: none; stroke: #14182a; stroke-width: 11; stroke-linecap: round; stroke-linejoin: round; }
 .head { fill: #14182a; }
-.climber .outline { stroke: #fff; stroke-width: 14; }
+.climber .outline { stroke: #fff; stroke-width: 17; }
 .climber .head.outline { stroke-width: 6; }
 .chalk { fill: var(--gold); stroke: #fff; stroke-width: 1.5; }
 .puff { fill: #fff; opacity: 0; }
@@ -313,6 +315,8 @@ html:not(.js) :is([data-tablist], .dock) { display: none; }
 .note .ph + h3 { margin-top: 0.8rem; }
 .note h3 { margin-bottom: 0.25rem; font-size: 1.25rem; }
 .note .links { margin-top: 0.75rem; }
+.credit { margin-left: auto; font-size: 0.8125rem; font-weight: 500; line-height: 1.3; text-align: right; }
+@media (max-width: 30rem) { .credit { max-width: 7.5rem; } .credit span { display: none; } }
 .js .notes { position: absolute; z-index: 1; width: clamp(13rem, 24vw, 19rem); }
 .js .note { display: none; margin: 0; }
 .js .note.is-on { display: block; animation: pop 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); transform-origin: var(--from, 0%) var(--tip, 50%); }

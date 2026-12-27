@@ -320,47 +320,136 @@ for (const group of $$("[data-tabs]")) {
   select(tabs[0]);
 }
 
-// ---------- Climber: a stick figure that dynos up the burgundy climb ----------
+// ---------- Climber: a stick figure that climbs the burgundy boulder ----------
+// The moves follow Tomoa Narasaki on Final boulder 1, World Championships, Paris 2016.
 const climb = $(".climb");
 const gym = $(".gym");
 const climbNotes = $(".climb .notes");
 const routeHolds = $$(".route-hold");
-const grips = routeHolds.map((hold) => {
-  const { e, f } = hold.transform.baseVal.consolidate().matrix;
-  return { x: e, y: f };
-});
-const TOP = grips.length - 1;
+const TOP = routeHolds.length - 1;
 const MAT = 728; // height of the crash mat in the drawing
 const noteBelow = window.matchMedia("(max-width: 60rem), (max-aspect-ratio: 5/4)"); // must match beta.css
 
-// Each pose lists joints measured from the point being gripped, for a climber facing right:
-// head, shoulders, hips, then elbow and hand twice, then knee and foot twice.
-const POSES = {
-  hang: [0, 34, 0, 52, 0, 98, -15, 27, -8, 2, 15, 27, 8, 2, -11, 126, -9, 156, 12, 124, 8, 153],
-  load: [-25, 41, -30, 59, -44, 97, -21, 30, -8, 2, -10, 34, 8, 2, -13, 101, -28, 131, -20, 113, -40, 143],
-  fly: [-8, 36, -18, 53, -38, 94, -9, 27, 0, 2, -44, 50, -50, 24, -60, 116, -84, 134, -29, 124, -54, 146],
-  cheer: [2, 34, 0, 52, 0, 98, -15, 27, -8, 2, 28, 40, 38, 10, -14, 124, -20, 152, 14, 124, 16, 154],
-  stand: [0, 34, 0, 52, 0, 98, -14, 74, -18, 96, 14, 74, 18, 96, -7, 126, -10, 156, 7, 126, 10, 156],
-  squat: [4, 66, 0, 84, -10, 120, -22, 98, -4, 114, 20, 98, 26, 116, 12, 128, -8, 156, 18, 130, 6, 156],
-};
+// A pose is where the chest, hips, hands and feet are in the drawing. Elbows and knees are
+// worked out from those, so a hand or foot on a hold stays exactly on it.
+// Order: chest, hips, left hand, right hand, left foot, right foot.
+const STOPS = [
+  [606, 556, 582, 626, 534, 514, 554, 514, 496, 632, 624, 694], // hands on the start, foot on the volume
+  [331, 432, 331, 506, 281, 366, 379, 360, 312, 590, 350, 588], // hanging from the two bowls
+  [340, 420, 268, 440, 279, 366, 297, 366, 188, 430, 208, 470], // horizontal, feet in the low bowl
+  [326, 270, 314, 343, 262, 304, 368, 330, 262, 338, 300, 428], // heel up, pressing out on the right hand
+  [314, 214, 294, 285, 282, 158, 302, 156, 244, 336, 274, 342], // standing in the bowl, matched on top
+];
+// How to get from each stop to the next: [milliseconds since the last pose, pose].
+const MOVES = [
+  [
+    [260, [605, 557, 572, 623, 534, 514, 554, 514, 492, 628, 572, 652]], // sink back
+    [240, [580, 540, 528, 594, 534, 514, 554, 514, 452, 622, 506, 640]], // both feet on the volume
+    [160, [530, 508, 492, 572, 470, 470, 548, 516, 420, 616, 490, 626]], // run left across it
+    [130, [478, 474, 466, 547, 408, 430, 520, 440, 420, 616, 490, 624]], // stand up into the jump
+    [110, [437, 447, 442, 521, 364, 408, 470, 384, 428, 610, 498, 594]], // left hand taps the pinch
+    [110, [412, 440, 432, 511, 360, 408, 381, 362, 416, 594, 510, 548]], // right hand hits the bowl
+    [130, [376, 436, 408, 502, 318, 384, 379, 360, 440, 584, 494, 520]], // left hand follows
+    [120, [335, 428, 382, 486, 281, 366, 379, 360, 440, 566, 480, 500]], // legs fly out to the right
+    [190, [331, 432, 340, 505, 281, 366, 379, 360, 352, 584, 392, 566]],
+    [230, [331, 432, 312, 503, 281, 366, 379, 360, 262, 572, 288, 588]], // and swing back
+    [260, STOPS[1]],
+  ],
+  [
+    [260, [334, 432, 360, 501, 281, 366, 379, 360, 392, 584, 430, 556]], // swing right for momentum
+    [250, [331, 430, 322, 503, 281, 366, 379, 360, 286, 584, 316, 592]],
+    [210, [330, 420, 282, 474, 281, 366, 379, 360, 200, 494, 236, 538]], // throw the feet left
+    [190, [332, 414, 262, 440, 281, 366, 372, 372, 188, 430, 212, 496]], // toes in the low bowl
+    [230, [338, 420, 266, 438, 281, 366, 362, 484, 188, 430, 208, 470]], // right hand cuts loose
+    [330, [340, 422, 268, 440, 281, 366, 326, 440, 188, 430, 208, 470]],
+    [260, STOPS[2]],
+  ],
+  [
+    [340, [358, 420, 288, 442, 288, 368, 381, 362, 204, 428, 212, 468]], // right hand back to the right bowl
+    [340, [366, 406, 300, 440, 318, 350, 381, 362, 246, 372, 218, 464]],
+    [320, [372, 390, 306, 424, 330, 336, 381, 360, 262, 338, 224, 460]], // left heel up into the middle bowl
+    [420, [376, 340, 318, 386, 326, 318, 378, 352, 262, 338, 238, 440]], // rock over it
+    [420, [350, 294, 316, 360, 290, 304, 372, 336, 262, 338, 270, 430]], // press upright
+    [300, STOPS[3]],
+  ],
+  [
+    [260, [326, 262, 314, 335, 272, 236, 368, 328, 262, 338, 302, 420]],
+    [260, [322, 230, 314, 303, 286, 156, 366, 298, 262, 338, 306, 392]], // left hand to the top
+    [420, [318, 224, 306, 297, 284, 158, 360, 290, 258, 338, 300, 372]],
+    [340, [314, 220, 296, 291, 282, 158, 340, 220, 248, 336, 276, 344]], // feet together in the bowl
+    [300, STOPS[4]],
+  ],
+];
+const CHEER = [312, 212, 294, 284, 282, 158, 366, 150, 244, 336, 274, 342];
+const SIZE = { torso: 74, arm: 42, leg: 47, neck: 29 };
+const FEET_TO_CHEST = 162;
+const standing = (x, y = MAT) => [x, y - FEET_TO_CHEST, x, y - 88, x - 24, y - 90, x + 24, y - 90, x - 11, y, x + 11, y];
 const mix = (a, b, t) => a.map((value, index) => value + (b[index] - value) * t);
 const smooth = (t) => t * t * (3 - 2 * t);
 
-// Draws a pose hanging from (x, y). `turn` swings the body around the hands, in radians.
-function drawClimber(pose, { x, y }, facing = 1, turn = 0) {
-  const joint = [];
-  for (let index = 0; index < pose.length; index += 2) {
-    const px = pose[index] * facing;
-    const py = pose[index + 1];
-    joint.push([x + px * Math.cos(turn) - py * Math.sin(turn), y + px * Math.sin(turn) + py * Math.cos(turn)]);
-  }
-  const [head, chest, hips, elbowA, handA, elbowB, handB, kneeA, footA, kneeB, footB] = joint;
-  const line = (...points) => `M${points.map((point) => point.map((n) => n.toFixed(1)).join(" ")).join("L")}`;
-  const limbs = line(handA, elbowA, chest, elbowB, handB) + line(chest, hips) + line(footA, kneeA, hips, kneeB, footB);
+// The end and the bend of an arm or leg reaching from `a` towards `b`. `side` picks which way it bends.
+function limb(a, b, part, side) {
+  const gap = Math.hypot(b[0] - a[0], b[1] - a[1]) || 1;
+  const reach = Math.min(gap, part * 1.995);
+  const dx = (b[0] - a[0]) / gap;
+  const dy = (b[1] - a[1]) / gap;
+  const out = Math.sqrt(part ** 2 - (reach / 2) ** 2) * side;
+  return [
+    [a[0] + (dx * reach) / 2 + dy * out, a[1] + (dy * reach) / 2 - dx * out],
+    [a[0] + dx * reach, a[1] + dy * reach],
+  ];
+}
+
+function drawClimber(pose) {
+  const point = (index) => [pose[index * 2], pose[index * 2 + 1]];
+  const chest = point(0);
+  const lean = [point(1)[0] - chest[0], point(1)[1] - chest[1]];
+  const length = Math.hypot(...lean);
+  const hips = [chest[0] + (lean[0] / length) * SIZE.torso, chest[1] + (lean[1] / length) * SIZE.torso];
+  // The head carries on from the spine, tipped a little towards upright.
+  const look = [-lean[0] / length, -lean[1] / length - 0.35];
+  const tilt = Math.hypot(...look);
+  const head = [chest[0] + (look[0] / tilt) * SIZE.neck, chest[1] + (look[1] / tilt) * SIZE.neck];
+  const [elbowL, handL] = limb(chest, point(2), SIZE.arm, 1);
+  const [elbowR, handR] = limb(chest, point(3), SIZE.arm, -1);
+  const [kneeL, footL] = limb(hips, point(4), SIZE.leg, -1);
+  const [kneeR, footR] = limb(hips, point(5), SIZE.leg, 1);
+  const line = (...points) => `M${points.map((p) => p.map((n) => n.toFixed(1)).join(" ")).join("L")}`;
+  const limbs = line(handL, elbowL, chest, elbowR, handR) + line(chest, hips) + line(footL, kneeL, hips, kneeR, footR);
   $$(".limbs", climb).forEach((path) => path.setAttribute("d", limbs));
   $$(".head", climb).forEach((circle) => circle.setAttribute("transform", `translate(${head})`));
   $(".chalk", climb).setAttribute("transform", `translate(${hips})`);
 }
+
+// Turns a list of poses into one smooth motion. Anything that stays put between two poses,
+// like a hand on a hold, does not drift.
+function motion(first, steps) {
+  const times = [0];
+  const poses = [first];
+  for (const [wait, pose] of steps) {
+    times.push(times.at(-1) + wait);
+    poses.push(pose);
+  }
+  const speed = poses.map((pose, k) => pose.map((value, i) => {
+    if (k === 0 || k === poses.length - 1) return 0;
+    const before = (value - poses[k - 1][i]) / (times[k] - times[k - 1]);
+    const after = (poses[k + 1][i] - value) / (times[k + 1] - times[k]);
+    return before * after <= 0 ? 0 : (2 * before * after) / (before + after);
+  }));
+  const at = (time) => {
+    let k = 1;
+    while (k < times.length - 1 && time > times[k]) k += 1;
+    const span = times[k] - times[k - 1];
+    const t = (time - times[k - 1]) / span;
+    return poses[k].map((end, i) => {
+      const start = poses[k - 1][i];
+      return start * (2 * t ** 3 - 3 * t ** 2 + 1) + speed[k - 1][i] * span * (t ** 3 - 2 * t ** 2 + t)
+        + end * (3 * t ** 2 - 2 * t ** 3) + speed[k][i] * span * (t ** 3 - t ** 2);
+    });
+  };
+  return { length: times.at(-1), at };
+}
+const climbMotions = MOVES.map((steps, index) => motion(STOPS[index], steps));
 
 const climber = { at: 0, goal: 0, busy: false, run: 0 };
 
@@ -380,38 +469,54 @@ function play(duration, draw) {
   });
 }
 
-// One dyno: coil, leap along an arc, catch, swing to a stop.
-async function leap(from, to, startPose = POSES.hang) {
-  const facing = Math.sign(to.x - from.x) || 1;
-  const lift = to.y < from.y ? 34 : 60;
-  const coil = startPose === POSES.hang ? POSES.load : POSES.squat;
-  if (!(await play(300, (t) => drawClimber(mix(startPose, coil, smooth(t)), from, facing)))) return false;
-  const flew = await play(430, (t) => {
-    const spot = { x: from.x + (to.x - from.x) * t, y: from.y + (to.y - from.y) * t - lift * 4 * t * (1 - t) };
-    drawClimber(mix(coil, POSES.fly, smooth(Math.min(t * 2.5, 1))), spot, facing);
-  });
-  if (!flew) return false;
+function puff(x, y) {
   $(".puff", climb).animate(
-    [{ transform: `translate(${to.x}px, ${to.y}px) scale(.4)`, opacity: 0.95 }, { transform: `translate(${to.x}px, ${to.y - 12}px) scale(1.9)`, opacity: 0 }],
-    { duration: 650, easing: "ease-out" },
+    [{ transform: `translate(${x}px, ${y}px) scale(.5)`, opacity: 0.95 }, { transform: `translate(${x}px, ${y - 14}px) scale(2.2)`, opacity: 0 }],
+    { duration: 700, easing: "ease-out" },
   );
-  return play(620, (t) => {
-    const swing = -facing * 0.5 * Math.sin(t * Math.PI * 2.5) * (1 - t) ** 1.5;
-    drawClimber(mix(POSES.fly, POSES.hang, smooth(Math.min(t * 3, 1))), to, facing, swing);
+}
+
+// Climbs one move up, or the same move backwards.
+function climbMove(from, up) {
+  const { length, at } = climbMotions[up ? from : from - 1];
+  let puffed = !(up && from === 0); // chalk flies when the dyno is caught
+  return play(length, (t) => {
+    drawClimber(at(length * (up ? t : 1 - t)));
+    if (!puffed && t * length > 1010) {
+      puffed = true;
+      puff(379, 360);
+    }
   });
 }
 
-// Lets go of the top, lands on the mat, then jumps back onto the first hold.
+// Lets go of the top, lands on the mat, walks back and picks up the start hold.
 async function dropToStart() {
-  const from = grips[climber.at];
-  const ground = { x: from.x, y: MAT - 156 };
-  const fall = await play(620, (t) => drawClimber(mix(POSES.cheer, POSES.stand, smooth(t)), { x: from.x, y: from.y + (ground.y - from.y) * t * t }));
-  if (!fall) return false;
-  if (!(await play(160, (t) => drawClimber(mix(POSES.stand, POSES.squat, smooth(t)), ground)))) return false;
-  if (!(await play(260, (t) => drawClimber(mix(POSES.squat, POSES.stand, smooth(t)), ground)))) return false;
+  const x = 300;
+  const landed = standing(x);
+  const squat = [x + 6, MAT - 118, x - 14, MAT - 50, x - 34, MAT - 62, x + 44, MAT - 66, x - 16, MAT, x + 18, MAT];
+  if (!(await play(620, (t) => {
+    const falling = mix(CHEER, landed, smooth(Math.min(t * 1.6, 1)));
+    const rise = (landed[1] - CHEER[1]) * (t * t - smooth(Math.min(t * 1.6, 1)));
+    drawClimber(falling.map((value, index) => (index % 2 ? value + rise : value)));
+  }))) return false;
+  if (!(await play(420, (t) => drawClimber(mix(landed, squat, Math.sin(t * Math.PI)))))) return false;
   climber.at = 0;
   markRoute();
-  return leap(ground, grips[0], POSES.stand);
+  const walkTo = 604;
+  if (!(await play(1100, (t) => {
+    const pose = standing(x + (walkTo - x) * t);
+    const stride = t * Math.PI * 5;
+    const ease = Math.min(1, t * 8, (1 - t) * 8);
+    pose[4] -= Math.sin(stride) * 14 * ease;
+    pose[6] -= Math.sin(stride) * 14 * ease;
+    pose[8] += (11 + Math.sin(stride) * 30) * ease;
+    pose[10] -= (11 + Math.sin(stride) * 30) * ease;
+    pose[9] -= Math.max(0, Math.cos(stride)) * 14 * ease;
+    pose[11] -= Math.max(0, -Math.cos(stride)) * 14 * ease;
+    drawClimber(pose);
+  }))) return false;
+  const pickUp = motion(standing(walkTo), [[380, [604, 558, 596, 632, 534, 514, 554, 514, 592, MAT, 616, MAT]], [380, STOPS[0]]]);
+  return play(pickUp.length, (t) => drawClimber(pickUp.at(pickUp.length * t)));
 }
 
 const moveButtons = $$("[data-move]", climb);
@@ -435,22 +540,23 @@ function placeNote() {
   if (!note) return;
   const frame = climb.getBoundingClientRect();
   const matrix = gym.getScreenCTM();
-  const spot = { x: grips[climber.at].x * matrix.a + matrix.e - frame.left, y: grips[climber.at].y * matrix.d + matrix.f - frame.top };
+  const onScreen = (x, y) => ({ x: x * matrix.a + matrix.e - frame.left, y: y * matrix.d + matrix.f - frame.top });
+  const chest = onScreen(STOPS[climber.at][0], STOPS[climber.at][1]);
   if (noteBelow.matches) {
     climbNotes.style.left = climbNotes.style.top = "";
-    note.style.setProperty("--from", `${clamp(spot.x - climbNotes.offsetLeft, 24, climbNotes.offsetWidth - 24)}px`);
+    note.style.setProperty("--from", `${clamp(chest.x - climbNotes.offsetLeft, 24, climbNotes.offsetWidth - 24)}px`);
     note.style.setProperty("--tip", "0%");
     return;
   }
-  // The bubble opens towards the outside of the wall, so it never covers the climb.
-  const right = grips[climber.at].x > 320;
-  const gap = (climber.at === TOP ? 148 : 78) * matrix.a; // the top bubble also clears the holds below it
-  const middle = spot.y + 60 * matrix.d; // level with the climber's chest
-  const top = clamp(middle - note.offsetHeight / 2, 8, frame.height - note.offsetHeight - 16);
-  climbNotes.style.left = `${right ? spot.x + gap : spot.x - gap - climbNotes.offsetWidth}px`;
+  // The empty part of the climb, up and to the right, always has room for the bubble.
+  const corner = onScreen(climber.at === 0 ? 492 : 424, 436); // further right at the start, clear of the beta line
+  const top = clamp(chest.y - note.offsetHeight / 2, 8, Math.max(8, corner.y - note.offsetHeight));
+  corner.x = Math.min(corner.x, frame.width - climbNotes.offsetWidth - 16);
+  climbNotes.style.left = `${corner.x}px`;
   climbNotes.style.top = `${top}px`;
-  note.style.setProperty("--from", right ? "0%" : "100%");
-  note.style.setProperty("--tip", `${clamp(middle - top, 28, note.offsetHeight - 28)}px`);
+  const above = climber.at === 0; // at the start the climber is underneath the bubble
+  note.style.setProperty("--from", above ? `${clamp(chest.x - corner.x, 28, note.offsetWidth - 28)}px` : "0%");
+  note.style.setProperty("--tip", above ? "100%" : `${clamp(chest.y - top, 28, note.offsetHeight - 28)}px`);
 }
 function showNote() {
   hideNote();
@@ -458,7 +564,7 @@ function showNote() {
   placeNote();
 }
 
-// Heads for a hold one dyno at a time. A new goal set in mid-air is picked up after the catch.
+// Heads for a hold one move at a time. A new goal set in mid-move is picked up when it ends.
 async function climbTo(goal, again = false) {
   climber.goal = goal;
   markButtons();
@@ -471,16 +577,15 @@ async function climbTo(goal, again = false) {
     climber.busy = true;
     if (again && !(await dropToStart())) return;
     while (climber.at !== climber.goal) {
-      const from = grips[climber.at];
       const step = Math.sign(climber.goal - climber.at);
-      if (!(await leap(from, grips[climber.at + step]))) return;
+      if (!(await climbMove(climber.at, step > 0))) return;
       climber.at += step;
       markRoute();
     }
-    if (climber.at === TOP && !(await play(260, (t) => drawClimber(mix(POSES.hang, POSES.cheer, smooth(t)), grips[TOP])))) return;
+    if (climber.at === TOP && !(await play(260, (t) => drawClimber(mix(STOPS[TOP], CHEER, smooth(t)))))) return;
     climber.busy = false;
   }
-  if (reduced.matches) drawClimber(climber.at === TOP ? POSES.cheer : POSES.hang, grips[climber.at]);
+  if (reduced.matches) drawClimber(climber.at === TOP ? CHEER : STOPS[climber.at]);
   markRoute();
   showNote();
 }
@@ -495,7 +600,7 @@ function startClimb(delay) {
   stopClimb();
   climber.at = climber.goal = 0;
   hideNote();
-  drawClimber(POSES.hang, grips[0]);
+  drawClimber(STOPS[0]);
   markRoute();
   markButtons();
   firstNote = setTimeout(() => {
