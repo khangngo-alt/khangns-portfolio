@@ -115,10 +115,21 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 .entry h4 { margin: 0.75rem 0 0.25rem; color: var(--navy); font-size: 1.125rem; font-weight: 500; }
 
 /* ---------- Home: skills, awards, interests ---------- */
-.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 3rem; }
-.skill-grid ul { margin-top: 0.75rem; padding: 0; list-style: none; }
-.skill-grid li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 0.5rem 0; border-top: 1px solid var(--pale); }
-.level { color: var(--slate); }
+.skill-group + .skill-group { margin-top: 2.25rem; }
+.skill-group ul { max-width: none; margin: 0; padding: 0; list-style: none; }
+.skill-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); gap: 0.25rem 3rem; align-items: center; max-width: none; margin: 0; padding: 0.6rem 0; line-height: 1.4; }
+.skill-group h3 { margin: 0; font-family: var(--font-body); font-size: 1.125rem; font-weight: 500; text-transform: uppercase; }
+.skill-scale { display: grid; grid-template-columns: 1fr auto 1fr; max-width: none; margin: 0; border-bottom: 2px solid var(--pale); color: var(--slate); }
+.skill-scale span:last-child { text-align: right; }
+/* The thin line is the whole scale; the thick part ends at the skill's level */
+.bar { height: 4px; background: linear-gradient(var(--slate), var(--slate)) no-repeat 0 0 / var(--level) 100%, linear-gradient(var(--pale), var(--pale)) no-repeat 0 50% / 100% 1px; }
+.introduced { --level: 15%; }
+.proficient { --level: 50%; }
+.expert { --level: 100%; }
+.visually-hidden { position: absolute; width: 1px; height: 1px; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+@media (max-width: 40rem) {
+  .skill-row { grid-template-columns: minmax(0, 1fr); }
+}
 .two-column { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; }
 .award { margin-bottom: 1.75rem; }
 .award ul { margin-top: 0.5rem; }
