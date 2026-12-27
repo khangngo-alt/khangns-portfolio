@@ -141,7 +141,7 @@ function showBuiltDesk() {
 }
 // Tabbing onto an object that has not landed yet finishes the desk first.
 stage.addEventListener("focusin", (event) => {
-  if (!built && event.target.matches(":focus-visible")) showBuiltDesk();
+  if (!built && !returningFocus && event.target.matches(":focus-visible")) showBuiltDesk();
 });
 
 // ---------- Preview card ----------
@@ -181,7 +181,15 @@ const pages = $$(".page");
 const behind = [$(".bar"), $("main"), $(".skip-link")];
 let openPage = null;
 let opener = null;
+let returningFocus = false;
 let motions = [];
+const ZOOM_IN = 1100; // milliseconds
+const ZOOM_OUT = 900;
+
+function deskInView() {
+  const box = stage.getBoundingClientRect();
+  return box.top < window.innerHeight / 2 && box.bottom > window.innerHeight / 2;
+}
 
 function animate(element, frames, options) {
   const motion = element.animate(frames, { fill: "both", ...options });
@@ -210,7 +218,7 @@ async function sync(withZoom = true) {
   if (next === openPage) return;
   const previous = openPage;
   openPage = next;
-  const zoom = withZoom && !reduced.matches && built;
+  const zoom = withZoom && !reduced.matches;
   stopMotions();
   hidePeek();
   pauseVideos();
@@ -221,24 +229,28 @@ async function sync(withZoom = true) {
   if (next) {
     next.scrollTop = 0;
     if (zoom && !previous) {
+      if (!deskInView()) showBuiltDesk();
       const end = zoomInto(next.id);
       stage.classList.add("is-zooming");
-      animate(desk, [{ transform: "none" }, { transform: end }], { duration: 700, easing: "cubic-bezier(.6,0,.3,1)" });
-      animate(next, [{ opacity: 0 }, { opacity: 1 }], { duration: 300, delay: 400 });
+      animate(desk, [{ transform: "none" }, { transform: end }], { duration: ZOOM_IN, easing: "cubic-bezier(.65,0,.25,1)" });
+      // The page stays hidden until the object nearly fills the screen, then grows out of it.
+      animate(next, [{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: ZOOM_IN * 0.4, delay: ZOOM_IN * 0.65, easing: "ease-out" });
     }
     next.focus({ preventScroll: true });
     return;
   }
 
-  if (!built) showBuiltDesk();
+  if (!deskInView()) showBuiltDesk();
   // Return focus without re-showing the preview card for mouse users.
+  returningFocus = true;
   (opener ?? $(`.legend [data-open="${previous.id}"]`)).focus({ preventScroll: true });
+  returningFocus = false;
   hidePeek();
   if (zoom) {
     const start = zoomInto(previous.id);
     stage.classList.add("is-zooming");
-    animate(previous, [{ opacity: 1 }, { opacity: 0 }], { duration: 250 });
-    await animate(desk, [{ transform: start }, { transform: "none" }], { duration: 650, easing: "cubic-bezier(.4,0,.2,1)" });
+    animate(previous, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.9)" }], { duration: ZOOM_OUT * 0.4, easing: "ease-in" });
+    await animate(desk, [{ transform: start }, { transform: "none" }], { duration: ZOOM_OUT, easing: "cubic-bezier(.5,0,.2,1)" });
     if (openPage) return; // another page was opened meanwhile
   }
   previous.classList.remove("is-open");
