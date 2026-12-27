@@ -116,6 +116,8 @@ a:hover { text-decoration-thickness: 2px; }
 
 /* ---------- Projects page and project detail pages ---------- */
 .banner { width: 100%; height: clamp(12rem, 32vw, 24rem); object-fit: cover; }
+/* A photo banner shows the whole picture instead of a thin strip */
+.banner-photo { height: auto; max-height: 38rem; object-position: center bottom; }
 .page-intro { padding: 3.5rem 0 1rem; }
 .page-intro h1 { margin-bottom: 1rem; }
 .role { color: var(--slate); }

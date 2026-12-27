@@ -20,7 +20,7 @@ Search the project for `EDIT:` to find each editable part.
 |---|---|
 | Name, tagline, about, education, experience, skills, awards | `index.html` |
 | The list of projects | `projects.html` |
-| One project's page | `projects/project-1.html` and so on |
+| One project's page | Its file in `projects/`, such as `projects/sketch-a-quarium.html` |
 | Colours and fonts | The top of `css/style.css` |
 
 The header and footer are repeated in all five pages, so use your editor's find and replace across the whole folder for these:
@@ -46,7 +46,7 @@ File names are case-sensitive on GitHub, so `Robot.JPG` and `robot.jpg` are diff
 
 ## Add a project
 
-1. Copy `projects/project-1.html` to a new name, such as `projects/robot-arm.html`, and edit it.
+1. Copy `projects/project-2.html` to a new name, such as `projects/robot-arm.html`, and edit it.
 2. In `projects.html`, copy an `<article class="project-row">` block and point its link at the new page.
 3. To feature it on the home page, do the same with a `card` block in `index.html`.
 
