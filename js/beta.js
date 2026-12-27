@@ -203,6 +203,8 @@ function zoomInto(id) {
   return `translate(${x}px, ${y}px) scale(${scale})`;
 }
 
+const pauseVideos = () => $$("video").forEach((video) => video.pause());
+
 async function sync(withZoom = true) {
   const next = pages.find((page) => `#${page.id}` === location.hash) ?? null;
   if (next === openPage) return;
@@ -211,6 +213,7 @@ async function sync(withZoom = true) {
   const zoom = withZoom && !reduced.matches && built;
   stopMotions();
   hidePeek();
+  pauseVideos();
   pages.forEach((page) => page.classList.toggle("is-open", page === next || (page === previous && !next)));
   behind.forEach((element) => (element.inert = Boolean(next)));
   document.documentElement.classList.toggle("has-page", Boolean(next));
@@ -272,6 +275,7 @@ for (const group of $$("[data-tabs]")) {
   const tabs = $$("[data-tab]", list);
   list.setAttribute("role", "tablist");
   const select = (tab) => tabs.forEach((other) => {
+    if (other !== tab) $$("video", document.getElementById(other.dataset.tab)).forEach((video) => video.pause());
     const on = other === tab;
     other.setAttribute("aria-selected", String(on));
     other.tabIndex = on ? 0 : -1;
@@ -306,14 +310,14 @@ function raise(id, scroll) {
 }
 dock.forEach((button) => button.addEventListener("click", () => raise(button.dataset.window, true)));
 $$(".window").forEach((item) => item.addEventListener("click", () => raise(item.id)));
-raise("window-2");
+raise("window-1");
 
 // ---------- The wall clock and calendar show the visitor's own time ----------
 function tick() {
   const now = new Date();
   const minutes = now.getMinutes();
-  $("#hour").setAttribute("transform", `rotate(${(now.getHours() % 12) * 30 + minutes / 2} 880 130)`);
-  $("#minute").setAttribute("transform", `rotate(${minutes * 6} 880 130)`);
+  $("#hour").setAttribute("transform", `rotate(${(now.getHours() % 12) * 30 + minutes / 2} 1032 258)`);
+  $("#minute").setAttribute("transform", `rotate(${minutes * 6} 1032 258)`);
   $("#clock-text").textContent = now.toLocaleTimeString("en-US", { hour: "numeric", minute: "2-digit" }).toLowerCase();
 }
 tick();

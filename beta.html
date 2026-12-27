@@ -3,8 +3,8 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Beta | Interactive portfolio template</title>
-  <!-- Keeps the unfinished template out of search results. Delete this line when the page is ready. -->
+  <title>Khang N Ngo | Beta portfolio</title>
+  <!-- Keeps the beta out of search results while the main site is live. Delete this line when the page is ready. -->
   <meta name="robots" content="noindex">
   <script>document.documentElement.classList.add("js")</script>
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -26,6 +26,7 @@
     <symbol id="i-lens" viewBox="0 0 48 48"><path d="M7 15h8l3-5h12l3 5h8v23H7z"/><circle cx="24" cy="26" r="7"/></symbol>
     <symbol id="i-code" viewBox="0 0 48 48"><path d="M17 14L7 24l10 10M31 14l10 10-10 10M27 10l-6 28"/></symbol>
     <symbol id="i-terminal" viewBox="0 0 48 48"><path d="M7 10h34v28H7zM14 18l6 6-6 6M24 30h9"/></symbol>
+    <symbol id="i-wrench" viewBox="0 0 48 48"><path d="M40 13l-7 7-5-5 7-7a11 11 0 0 0-14 14L7 36l5 5 14-14a11 11 0 0 0 14-14z"/></symbol>
     <symbol id="i-trophy" viewBox="0 0 80 80"><path d="M24 14h32v18c0 12-8 18-16 18s-16-6-16-18zM24 20H12c0 12 5 18 13 18M56 20h12c0 12-5 18-13 18M40 50v12M28 66h24"/></symbol>
     <symbol id="i-medal" viewBox="0 0 80 80"><path d="M26 8l10 24M54 8L44 32"/><circle cx="40" cy="50" r="19"/><circle cx="40" cy="50" r="11"/></symbol>
     <symbol id="i-star" viewBox="0 0 80 80"><path d="M40 10l9 20 21 2-16 15 5 22-19-11-19 11 5-22-16-15 21-2z"/></symbol>
@@ -37,7 +38,7 @@
 
   <header class="bar">
     <!-- EDIT: your name -->
-    <a class="brand" href="#profile">Your Name</a>
+    <a class="brand" href="#profile">Khang N Ngo</a>
     <nav aria-label="Beta page">
       <a href="#profile">Profile</a>
       <a href="#desk">Desk</a>
@@ -61,21 +62,21 @@
               <!-- EDIT: front of the card -->
               <div class="id-side id-front">
                 <i class="slot" aria-hidden="true"></i>
-                <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Your photo</span></div>
-                <p class="id-name">Your Name</p>
-                <p class="id-role">What you do, in a few words</p>
-                <dl><div><dt>Based in</dt><dd>City</dd></div><div><dt>Open to</dt><dd>Kind of work</dd></div></dl>
+                <img class="ph" src="images/khang-portrait.jpg" alt="Portrait of Khang N Ngo" width="430" height="430" draggable="false">
+                <p class="id-name">Khang N Ngo</p>
+                <p class="id-role">Engineering student, Krillion enthusiast, rock climber</p>
+                <dl><div><dt>Based in</dt><dd>Medford, MA</dd></div><div><dt>Open to</dt><dd>Internships</dd></div></dl>
                 <button class="id-foot" type="button" data-flip><i class="barcode" aria-hidden="true"></i>Tap to flip</button>
               </div>
-              <!-- EDIT: back of the card. Turn each value into a link when you add your own. -->
+              <!-- EDIT: back of the card. For Instagram, swap in a link to your profile if you like. -->
               <div class="id-side id-back">
                 <i class="slot" aria-hidden="true"></i>
                 <p class="id-hello">Say hello</p>
                 <dl class="id-contact">
-                  <div><dt>Email</dt><dd>you@example.com</dd></div>
-                  <div><dt>Instagram</dt><dd>@yourhandle</dd></div>
-                  <div><dt>LinkedIn</dt><dd>in/yourname</dd></div>
-                  <div><dt>Location</dt><dd>City, State</dd></div>
+                  <div><dt>Email</dt><dd><a href="mailto:khang_ngo_@outlook.com">khang_ngo_@outlook.com</a></dd></div>
+                  <div><dt>Instagram</dt><dd><a href="https://www.instagram.com/reel/DZPYVm5uWmD/" target="_blank" rel="noopener">BLA Signing Out reel</a></dd></div>
+                  <div><dt>LinkedIn</dt><dd><a href="https://www.linkedin.com/in/khang-ngo-595923312/" target="_blank" rel="noopener">Khang Ngo</a></dd></div>
+                  <div><dt>Location</dt><dd>Medford, MA</dd></div>
                 </dl>
                 <button class="id-foot" type="button" data-flip><i class="barcode" aria-hidden="true"></i>Flip back</button>
               </div>
@@ -90,27 +91,32 @@
         <h1><span class="visually-hidden">Hello there!</span><span class="spread" aria-hidden="true"><span>h</span><span>e</span><span>l</span><span>l</span><span>o</span><span></span><span>t</span><span>h</span><span>e</span><span>r</span><span>e</span><span>!</span></span></h1>
         <p class="spread"><span>Come</span> <span>in</span> <span>and</span> <span>take</span> <span>a</span> <span>look</span> <span>around.</span></p>
         <h2>My profile</h2>
-        <p>Your introduction goes here. Say who you are, what you study or make, and what you care about, in two or three sentences.</p>
-        <p>A second paragraph can cover how you work and what you have been building lately. Keep it short enough to read in one breath.</p>
-        <p>Finish with what you are looking for next.</p>
+        <p>I’m a first-year at Tufts University, and I plan to study Electrical Engineering and Computer Science. By nature, I’m intellectually curious: if something interests me, I’ll try to learn everything about it. Lately that’s been physics, and I find genuine beauty in building things simply to see them exist.</p>
+        <p>Outside of academics, I help plan and coordinate weekly student-run events with the Vietnamese Student Club, and I’m part of the rock climbing team. I enjoy challenging myself both culturally and physically.</p>
+        <p>I’m looking for internships and roles, preferably in tech or engineering, where I can build my skills and contribute my own perspective. I’m also looking for ambitious people to create the next big thing with, so please reach out!</p>
         <div class="cv">
           <div>
             <h3>Education</h3>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
+            <p class="cv-item">Tufts University<span>Undeclared, 2026 – present</span></p>
+            <p class="cv-item">Sophia University, Tokyo<span>CIEE HS Study Abroad Program, July – August 2025</span></p>
+            <p class="cv-item">Boston Latin Academy<span>High school diploma, 2020 – 2026</span></p>
             <h3>Awards</h3>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
+            <p class="cv-item">APIA Scholar<span>2026</span></p>
+            <p class="cv-item">Janey Scholar<span>2026</span></p>
+            <p class="cv-item">Dean’s List<span>Tufts University, 2026</span></p>
+            <p class="cv-item">Global Navigator Scholarship<span>CIEE, 2025</span></p>
           </div>
           <div>
             <h3>Experience</h3>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
+            <p class="cv-item">Boston Little Saigon<span>Community Intern, July 2022 – June 2026</span></p>
+            <p class="cv-item">Ngo Electrical<span>Electrician Assistant, 2020 – 2026</span></p>
             <h3>Involvement</h3>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
-            <p class="cv-item">Title or role<span>Place, years</span></p>
+            <p class="cv-item">Vietnamese Student Club<span>Freshman Representative, Tufts</span></p>
+            <p class="cv-item">Competitive Rock Climbing<span>Tufts</span></p>
+            <p class="cv-item">BEST Scholar<span>Tufts</span></p>
+            <p class="cv-item">Varsity Track &amp; Field, Cross Country<span>Track captain, Boston Latin Academy</span></p>
+            <p class="cv-item">National Honor Society<span>Boston Latin Academy</span></p>
+            <p class="cv-item">Gardening Club<span>Vice-President, Boston Latin Academy</span></p>
           </div>
         </div>
       </div>
@@ -118,29 +124,31 @@
       <!-- EDIT: skills. Change aria-label and data-tip to the skill's name. To use a logo, replace the <svg> with an <img>. -->
       <div class="skills">
         <h2 class="visually-hidden">Skills</h2>
-        <h3>Design software</h3>
+        <h3>CAD and code</h3>
         <ul class="tiles">
-          <li><span class="tile t-navy" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-cube"/></svg></span></li>
-          <li><span class="tile t-steel" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-layers"/></svg></span></li>
-          <li><span class="tile t-pale" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-pen"/></svg></span></li>
-          <li><span class="tile t-burgundy" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-gear"/></svg></span></li>
+          <li><span class="tile t-burgundy" tabindex="0" role="img" aria-label="SolidWorks, introduced" data-tip="SolidWorks, introduced">SW</span></li>
+          <li><span class="tile t-steel" tabindex="0" role="img" aria-label="Onshape, introduced" data-tip="Onshape, introduced">On</span></li>
+          <li><span class="tile t-navy" tabindex="0" role="img" aria-label="Python, proficient" data-tip="Python, proficient">Py</span></li>
+          <li><span class="tile t-gold" tabindex="0" role="img" aria-label="C, introduced" data-tip="C, introduced">C</span></li>
+          <li><span class="tile t-pale" tabindex="0" role="img" aria-label="C++, introduced" data-tip="C++, introduced">C++</span></li>
+        </ul>
+        <h3>Making</h3>
+        <ul class="tiles">
+          <li><span class="tile t-navy" tabindex="0" role="img" aria-label="3D printing, proficient" data-tip="3D printing, proficient"><svg aria-hidden="true"><use href="#i-cube"/></svg></span></li>
+          <li><span class="tile t-burgundy" tabindex="0" role="img" aria-label="Power and hand tools, proficient" data-tip="Power and hand tools, proficient"><svg aria-hidden="true"><use href="#i-wrench"/></svg></span></li>
+          <li><span class="tile t-steel" tabindex="0" role="img" aria-label="Machining, introduced" data-tip="Machining, introduced"><svg aria-hidden="true"><use href="#i-gear"/></svg></span></li>
+          <li><span class="tile t-gold" tabindex="0" role="img" aria-label="Soldering, wiring and PCBs, introduced" data-tip="Soldering, wiring and PCBs, introduced"><svg aria-hidden="true"><use href="#i-chip"/></svg></span></li>
+          <li><span class="tile t-pale" tabindex="0" role="img" aria-label="Rapid prototyping, introduced" data-tip="Rapid prototyping, introduced"><svg aria-hidden="true"><use href="#i-layers"/></svg></span></li>
         </ul>
         <h3>Creative tools</h3>
         <ul class="tiles">
-          <li><span class="tile t-burgundy" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-lens"/></svg></span></li>
-          <li><span class="tile t-navy" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-film"/></svg></span></li>
-          <li><span class="tile t-pale" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-image"/></svg></span></li>
-          <li><span class="tile t-steel" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-pen"/></svg></span></li>
-          <li><span class="tile t-gold" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-layers"/></svg></span></li>
+          <li><span class="tile t-burgundy" tabindex="0" role="img" aria-label="Video editing and cinematography, proficient" data-tip="Video editing and cinematography, proficient"><svg aria-hidden="true"><use href="#i-film"/></svg></span></li>
+          <li><span class="tile t-navy" tabindex="0" role="img" aria-label="Adobe Lightroom, proficient" data-tip="Adobe Lightroom, proficient">Lr</span></li>
+          <li><span class="tile t-steel" tabindex="0" role="img" aria-label="Sony a6400" data-tip="Sony a6400"><svg aria-hidden="true"><use href="#i-lens"/></svg></span></li>
+          <li><span class="tile t-gold" tabindex="0" role="img" aria-label="DaVinci Resolve" data-tip="DaVinci Resolve">DR</span></li>
         </ul>
-        <h3>Code and hardware</h3>
-        <ul class="tiles">
-          <li><span class="tile t-steel" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-code"/></svg></span></li>
-          <li><span class="tile t-navy" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-terminal"/></svg></span></li>
-          <li><span class="tile t-gold" tabindex="0" role="img" aria-label="Skill name" data-tip="Skill name"><svg aria-hidden="true"><use href="#i-chip"/></svg></span></li>
-        </ul>
-        <h3>Also good at</h3>
-        <ul class="tags"><li>A skill</li><li>Another skill</li><li>Something else</li><li>One more</li></ul>
+        <h3>Interests</h3>
+        <ul class="tags"><li>Hiking &amp; backpacking</li><li>Rock climbing</li><li>Cooking</li><li>Baking</li><li>Video editing</li><li>Travel</li><li>Spontaneous side quests</li><li>Consumer tech</li><li>Learning languages</li><li>Spider-Man</li></ul>
       </div>
     </section>
 
@@ -170,7 +178,7 @@
           </g>
           <!-- drawer -->
           <g class="build" data-at="0.14" data-x="240" data-y="0">
-            <a class="obj" href="#drawer" data-open="drawer" data-label="Certificates" data-count="4 certificates" aria-label="Certificates (drawer)">
+            <a class="obj" href="#drawer" data-open="drawer" data-label="Certificates" data-count="2 certificates" aria-label="Certificates (drawer)">
               <g class="lift">
                 <rect x="830" y="486" width="190" height="124" rx="3" fill="#5b78ad"/>
                 <rect x="837" y="493" width="176" height="52" rx="2" fill="#6c88bb"/><rect x="837" y="551" width="176" height="52" rx="2" fill="#6c88bb"/>
@@ -181,7 +189,7 @@
           </g>
           <!-- computer -->
           <g class="build" data-at="0.22" data-x="0" data-y="-240">
-            <a class="obj" href="#computer" data-open="computer" data-label="Engineering projects" data-count="3 projects" aria-label="Engineering projects (computer)">
+            <a class="obj" href="#computer" data-open="computer" data-label="Engineering projects" data-count="1 project" aria-label="Engineering projects (computer)">
               <g class="lift">
                 <rect x="500" y="360" width="30" height="96" fill="#5b78ad"/><rect x="500" y="360" width="30" height="16" fill="#46608f"/>
                 <rect x="445" y="455" width="140" height="8" rx="4" fill="#1f2c52"/><rect x="420" y="463" width="190" height="7" rx="2" fill="#8ea3cb"/>
@@ -205,7 +213,7 @@
           </g>
           <!-- camera -->
           <g class="build" data-at="0.36" data-x="0" data-y="-240">
-            <a class="obj" href="#camera" data-open="camera" data-label="Content creation" data-count="5 shots" aria-label="Content creation (camera)">
+            <a class="obj" href="#camera" data-open="camera" data-label="Content creation" data-count="1 video, 4 stills" aria-label="Content creation (camera)">
               <g class="lift">
                 <path d="M212 362a7 7 0 0 1 7-7h16l7-12h34l7 12h22a7 7 0 0 1 7 7v52a7 7 0 0 1-7 7h-86a7 7 0 0 1-7-7z" fill="#7089b8"/><path d="M212 372h100v14H212z" fill="#1f2c52" opacity=".85"/>
                 <rect x="220" y="349" width="13" height="6" rx="2" fill="#6e1a2b"/><rect x="291" y="362" width="13" height="7" rx="2" fill="#e6ecf7"/>
@@ -216,7 +224,7 @@
           </g>
           <!-- laptop -->
           <g class="build" data-at="0.43" data-x="0" data-y="-240">
-            <a class="obj" href="#laptop" data-open="laptop" data-label="Vibe-coded projects" data-count="3 projects" aria-label="Vibe-coded projects (laptop)">
+            <a class="obj" href="#laptop" data-open="laptop" data-label="Vibe-coded projects" data-count="2 projects" aria-label="Vibe-coded projects (laptop)">
               <g class="lift">
                 <rect x="744" y="318" width="196" height="138" rx="6" fill="#1f2c52"/>
                 <g data-focus><rect x="752" y="326" width="180" height="120" fill="#223156"/><rect x="752" y="326" width="42" height="120" fill="#18213d"/><rect x="794" y="326" width="138" height="12" fill="#18213d"/><rect x="794" y="326" width="44" height="12" fill="#223156"/>
@@ -242,7 +250,7 @@
           </g>
           <!-- calendar -->
           <g class="build" data-at="0.6" data-x="0" data-y="-200">
-            <a class="obj" href="#calendar" data-open="calendar" data-label="Education and experience" data-count="4 entries" aria-label="Education and experience (calendar)">
+            <a class="obj" href="#calendar" data-open="calendar" data-label="Education and experience" data-count="5 entries" aria-label="Education and experience (calendar)">
               <g class="lift">
                 <rect x="90" y="70" width="152" height="196" rx="3" fill="#fff" stroke="#c9d0de" stroke-width="1.5"/><path d="M90 73a3 3 0 0 1 3-3h146a3 3 0 0 1 3 3v29H90z" fill="#6e1a2b"/>
                 <g fill="none" stroke="#8a93a8" stroke-width="3"><circle cx="122" cy="68" r="6"/><circle cx="210" cy="68" r="6"/></g>
@@ -299,7 +307,7 @@
           </g>
           <!-- award -->
           <g class="build" data-at="0.66" data-x="0" data-y="-200">
-            <a class="obj" href="#award" data-open="award" data-label="Awards" data-count="5 awards" aria-label="Awards (award)">
+            <a class="obj" href="#award" data-open="award" data-label="Awards" data-count="4 awards" aria-label="Awards (award)">
               <g class="lift">
                 <path d="M1002 84l30-28 30 28" fill="none" stroke="#8a93a8" stroke-width="2"/><circle cx="1032" cy="55" r="3" fill="#3a4668"/>
                 <rect x="956" y="82" width="152" height="112" fill="#1f2c52"/><rect x="964" y="90" width="136" height="96" fill="#fff"/>
@@ -310,11 +318,34 @@
               <g class="marker" transform="translate(1108 84)"><circle r="19" class="ring"/><circle r="12" fill="#6e1a2b"/><text y="4.5" text-anchor="middle">6</text></g>
             </a>
           </g>
+          <!-- Spider-Man comic cover: an original drawing -->
+          <g class="build" data-at="0.7" data-x="0" data-y="-200">
+            <g role="img" aria-label="A Spider-Man comic book cover pinned to the wall" transform="translate(800 48) rotate(-1.5 68 102) scale(.68)">
+              <clipPath id="cover"><rect width="200" height="300"/></clipPath>
+              <clipPath id="mask"><path d="M100 84c36 0 54 24 54 58 0 42-27 88-54 88s-54-46-54-88c0-34 18-58 54-58z"/></clipPath>
+              <pattern id="dots" width="7" height="7" patternUnits="userSpaceOnUse"><circle cx="3.5" cy="3.5" r="1.5" fill="#e58a1f"/></pattern>
+              <rect x="-7" y="-7" width="214" height="314" fill="#fff" stroke="#c9d0de" stroke-width="1.5"/>
+              <g clip-path="url(#cover)">
+                <rect width="200" height="300" fill="#f7c531"/><path d="M100 170L419 151 419 189zM100 170L412 242 401 278zM100 170L379 327 358 359zM100 170L324 399 295 424zM100 170L250 453 215 469zM100 170L164 483 126 489zM100 170L74 489 36 483zM100 170L-15 469 -50 453zM100 170L-95 424 -124 399zM100 170L-158 359 -179 327zM100 170L-201 278 -212 242zM100 170L-219 189 -219 151zM100 170L-212 98 -201 62zM100 170L-179 13 -158 -19zM100 170L-124 -59 -95 -84zM100 170L-50 -113 -15 -129zM100 170L36 -143 74 -149zM100 170L126 -149 164 -143zM100 170L215 -129 250 -113zM100 170L295 -84 324 -59zM100 170L358 -19 379 13zM100 170L401 62 412 98z" fill="#fbe08a"/><rect y="60" width="200" height="180" fill="url(#dots)" opacity=".7"/>
+                <path d="M0 300V196h22v-24h20v40h14v-26h22v50h44v-62h18v34h16v-52h20v30h24v114z" fill="#27356b"/>
+                <path d="M8 206h5M8 218h5M28 184h5M28 198h5M168 172h5M168 188h5M186 200h5M186 214h5" stroke="#f7c531" stroke-width="5"/>
+                <path d="M-4 300v-26c18-26 44-34 72-40 20 12 44 12 64 0 28 6 54 14 72 40v26z" fill="#2450a8" stroke="#14141c" stroke-width="4"/>
+                <path d="M58 236c10 6 14 26 12 64h60c-2-38 2-58 12-64-26 12-58 12-84 0z" fill="#d3222f" stroke="#14141c" stroke-width="3"/>
+                <path d="M100 246v54M84 246l4 54M116 246l-4 54M68 262q32 12 64 0M70 280q30 11 60 0" fill="none" stroke="#14141c" stroke-width="1.5"/>
+                <g stroke="#14141c" stroke-width="3" fill="none" stroke-linecap="round"><path d="M96 270l-14-10-4-12M104 270l14-10 4-12M95 276l-17 1-7 9M105 276l17 1 7 9"/></g><ellipse cx="100" cy="275" rx="6" ry="10" fill="#14141c"/>
+                <g clip-path="url(#mask)"><rect x="40" y="80" width="120" height="155" fill="#d3222f"/><path d="M128 80c18 40 8 110-28 152h60V80z" fill="#a3131f" opacity=".6"/><path d="M100 166L208 188M100 166L191 227M100 166L161 258M100 166L121 274M100 166L78 274M100 166L39 257M100 166L8 227M100 166L-8 187M100 166L-8 144M100 166L9 105M100 166L39 74M100 166L79 58M100 166L122 58M100 166L161 75M100 166L192 105M100 166L208 145M112.7 168.6Q110.3 170.3 110.8 173.3M110.8 173.3Q107.9 173.9 107.2 176.8M107.2 176.8Q104.2 176.3 102.5 178.8M102.5 178.8Q100.0 177.2 97.4 178.7M97.4 178.7Q95.7 176.3 92.7 176.8M92.7 176.8Q92.1 173.9 89.2 173.2M89.2 173.2Q89.7 170.2 87.2 168.5M87.2 168.5Q88.8 166.0 87.3 163.4M87.3 163.4Q89.7 161.7 89.2 158.7M89.2 158.7Q92.1 158.1 92.8 155.2M92.8 155.2Q95.8 155.7 97.5 153.2M97.5 153.2Q100.0 154.8 102.6 153.3M102.6 153.3Q104.3 155.7 107.3 155.2M107.3 155.2Q107.9 158.1 110.8 158.8M110.8 158.8Q110.3 161.8 112.8 163.5M112.8 163.5Q111.2 166.0 112.7 168.6M126.5 171.4Q121.4 175.0 122.4 181.1M122.4 181.1Q116.4 182.5 114.9 188.5M114.9 188.5Q108.8 187.5 105.2 192.5M105.2 192.5Q99.9 189.2 94.6 192.5M94.6 192.5Q91.0 187.4 84.9 188.4M84.9 188.4Q83.5 182.4 77.5 180.9M77.5 180.9Q78.5 174.8 73.5 171.2M73.5 171.2Q76.8 165.9 73.5 160.6M73.5 160.6Q78.6 157.0 77.6 150.9M77.6 150.9Q83.6 149.5 85.1 143.5M85.1 143.5Q91.2 144.5 94.8 139.5M94.8 139.5Q100.1 142.8 105.4 139.5M105.4 139.5Q109.0 144.6 115.1 143.6M115.1 143.6Q116.5 149.6 122.5 151.1M122.5 151.1Q121.5 157.2 126.5 160.8M126.5 160.8Q123.2 166.1 126.5 171.4M142.1 174.5Q134.1 180.3 135.7 190.0M135.7 190.0Q126.1 192.2 123.8 201.8M123.8 201.8Q114.0 200.2 108.2 208.2M108.2 208.2Q99.9 203.0 91.5 208.1M91.5 208.1Q85.7 200.1 76.0 201.7M76.0 201.7Q73.8 192.1 64.2 189.8M64.2 189.8Q65.8 180.0 57.8 174.2M57.8 174.2Q63.0 165.9 57.9 157.5M57.9 157.5Q65.9 151.7 64.3 142.0M64.3 142.0Q73.9 139.8 76.2 130.2M76.2 130.2Q86.0 131.8 91.8 123.8M91.8 123.8Q100.1 129.0 108.5 123.9M108.5 123.9Q114.3 131.9 124.0 130.3M124.0 130.3Q126.2 139.9 135.8 142.2M135.8 142.2Q134.2 152.0 142.2 157.8M142.2 157.8Q137.0 166.1 142.1 174.5M159.8 178.1Q148.4 186.3 150.6 200.1M150.6 200.1Q137.0 203.2 133.7 216.8M133.7 216.8Q119.9 214.5 111.7 225.9M111.7 225.9Q99.8 218.5 87.9 225.8M87.9 225.8Q79.7 214.4 65.9 216.6M65.9 216.6Q62.8 203.0 49.2 199.7M49.2 199.7Q51.5 185.9 40.1 177.7M40.1 177.7Q47.5 165.8 40.2 153.9M40.2 153.9Q51.6 145.7 49.4 131.9M49.4 131.9Q63.0 128.8 66.3 115.2M66.3 115.2Q80.1 117.5 88.3 106.1M88.3 106.1Q100.2 113.5 112.1 106.2M112.1 106.2Q120.3 117.6 134.1 115.4M134.1 115.4Q137.2 129.0 150.8 132.3M150.8 132.3Q148.5 146.1 159.9 154.3M159.9 154.3Q152.5 166.2 159.8 178.1M179.4 182.1Q164.3 192.9 167.2 211.2M167.2 211.2Q149.1 215.4 144.8 233.5M144.8 233.5Q126.4 230.5 115.5 245.5M115.5 245.5Q99.7 235.7 83.9 245.4M83.9 245.4Q73.1 230.3 54.8 233.2M54.8 233.2Q50.6 215.1 32.5 210.8M32.5 210.8Q35.5 192.4 20.5 181.5M20.5 181.5Q30.3 165.7 20.6 149.9M20.6 149.9Q35.7 139.1 32.8 120.8M32.8 120.8Q50.9 116.6 55.2 98.5M55.2 98.5Q73.6 101.5 84.5 86.5M84.5 86.5Q100.3 96.3 116.1 86.6M116.1 86.6Q126.9 101.7 145.2 98.8M145.2 98.8Q149.4 116.9 167.5 121.2M167.5 121.2Q164.5 139.6 179.5 150.5M179.5 150.5Q169.7 166.3 179.4 182.1" fill="none" stroke="#14141c" stroke-width="1.6"/></g>
+                <path d="M100 84c36 0 54 24 54 58 0 42-27 88-54 88s-54-46-54-88c0-34 18-58 54-58z" fill="none" stroke="#14141c" stroke-width="4"/>
+                <path d="M107 172c2-22 17-42 40-45 3 24-9 46-40 45z" fill="#fff" stroke="#14141c" stroke-width="6" stroke-linejoin="round"/><g transform="matrix(-1 0 0 1 200 0)"><path d="M107 172c2-22 17-42 40-45 3 24-9 46-40 45z" fill="#fff" stroke="#14141c" stroke-width="6" stroke-linejoin="round"/></g>
+                <g class="masthead" transform="skewY(-4)"><text x="8" y="66" textLength="184" lengthAdjust="spacingAndGlyphs">SPIDER-MAN</text></g>
+                <rect x="8" y="8" width="38" height="17" fill="#fff" stroke="#14141c" stroke-width="2"/><text class="issue" x="27" y="20.5" text-anchor="middle">No. 1</text>
+              </g>
+            </g>
+          </g>
           <!-- clock -->
           <g class="build" data-at="0.7" data-x="0" data-y="-200">
-            <circle cx="880" cy="130" r="38" fill="#fff" stroke="#1f2c52" stroke-width="5"/><g stroke="#1f2c52" stroke-width="2"><path d="M880 98v7" transform="rotate(0 880 130)"/><path d="M880 98v4" transform="rotate(30 880 130)"/><path d="M880 98v4" transform="rotate(60 880 130)"/><path d="M880 98v7" transform="rotate(90 880 130)"/><path d="M880 98v4" transform="rotate(120 880 130)"/><path d="M880 98v4" transform="rotate(150 880 130)"/><path d="M880 98v7" transform="rotate(180 880 130)"/><path d="M880 98v4" transform="rotate(210 880 130)"/><path d="M880 98v4" transform="rotate(240 880 130)"/><path d="M880 98v7" transform="rotate(270 880 130)"/><path d="M880 98v4" transform="rotate(300 880 130)"/><path d="M880 98v4" transform="rotate(330 880 130)"/></g>
-            <g stroke="#1f2c52" stroke-linecap="round"><path id="hour" d="M880 130v-17" stroke-width="4" transform="rotate(305 880 130)"/><path id="minute" d="M880 130v-26" stroke-width="2.5" transform="rotate(60 880 130)"/></g><circle cx="880" cy="130" r="3.5" fill="#6e1a2b"/>
-            <text class="clock-text" id="clock-text" x="880" y="192" text-anchor="middle"></text>
+            <circle cx="1032" cy="258" r="38" fill="#fff" stroke="#1f2c52" stroke-width="5"/><g stroke="#1f2c52" stroke-width="2"><path d="M1032 226v7" transform="rotate(0 1032 258)"/><path d="M1032 226v4" transform="rotate(30 1032 258)"/><path d="M1032 226v4" transform="rotate(60 1032 258)"/><path d="M1032 226v7" transform="rotate(90 1032 258)"/><path d="M1032 226v4" transform="rotate(120 1032 258)"/><path d="M1032 226v4" transform="rotate(150 1032 258)"/><path d="M1032 226v7" transform="rotate(180 1032 258)"/><path d="M1032 226v4" transform="rotate(210 1032 258)"/><path d="M1032 226v4" transform="rotate(240 1032 258)"/><path d="M1032 226v7" transform="rotate(270 1032 258)"/><path d="M1032 226v4" transform="rotate(300 1032 258)"/><path d="M1032 226v4" transform="rotate(330 1032 258)"/></g>
+            <g stroke="#1f2c52" stroke-linecap="round"><path id="hour" d="M1032 258v-17" stroke-width="4" transform="rotate(305 1032 258)"/><path id="minute" d="M1032 258v-26" stroke-width="2.5" transform="rotate(60 1032 258)"/></g><circle cx="1032" cy="258" r="3.5" fill="#6e1a2b"/>
+            <text class="clock-text" id="clock-text" x="1032" y="320" text-anchor="middle"></text>
           </g>
           <!-- chalkbag -->
           <g class="build" data-at="0.74" data-x="-240" data-y="0">
@@ -356,11 +387,11 @@
     <!-- EDIT: contact -->
     <section class="contact" id="contact">
       <h2>Say hello</h2>
-      <p>One line on what you’d like people to get in touch about.</p>
+      <p>I’m looking for internships, and for ambitious people to create the next big thing with.</p>
       <ul>
-        <li>you@example.com</li>
-        <li>@yourhandle</li>
-        <li>in/yourname</li>
+        <li><a href="mailto:khang_ngo_@outlook.com">khang_ngo_@outlook.com</a></li>
+        <li><a href="https://www.linkedin.com/in/khang-ngo-595923312/" target="_blank" rel="noopener">LinkedIn</a></li>
+        <li><a href="https://github.com/khangngo-alt" target="_blank" rel="noopener">GitHub</a></li>
       </ul>
     </section>
   </main>
@@ -375,37 +406,36 @@
       </div>
       <div class="windows">
         <article class="window" id="window-1">
-          <div class="window-bar"><i></i><i></i><i></i><span>project-1</span></div>
-          <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Project photo</span></div>
+          <div class="window-bar"><i></i><i></i><i></i><span>Sketch-A-Quarium</span></div>
+          <img class="ph" src="images/sketch-a-quarium.jpg" alt="Sketch-A-Quarium" width="1200" height="900" loading="lazy">
           <div class="window-body">
-            <h3>Project title one</h3>
-            <p>One sentence on what you made and why it mattered.</p>
-            <p class="quiet">Your role, tools used, year</p>
+            <h3>Sketch-A-Quarium</h3>
+            <p>Children color a fish, then race it with LEGO controllers. Our final project for EN1: Simple Robotics.</p>
+            <p class="quiet">Game and controller designer, December 2026</p>
+            <p class="links"><a href="projects/sketch-a-quarium.html">See the full project</a> <a href="https://github.com/micah9ja/Sketch-A-Quarium/tree/main" target="_blank" rel="noopener">Code on GitHub</a></p>
           </div>
         </article>
         <article class="window" id="window-2">
-          <div class="window-bar"><i></i><i></i><i></i><span>project-2</span></div>
-          <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Project photo</span></div>
+          <div class="window-bar"><i></i><i></i><i></i><span>Controller</span></div>
+          <img class="ph" src="images/sketch-a-quarium-controller.jpg" alt="A LEGO controller with a blue wheel on a motor, beside a SPIKE Prime hub" width="1200" height="900" loading="lazy">
           <div class="window-body">
-            <h3>Project title two</h3>
-            <p>One sentence on what you made and why it mattered.</p>
-            <p class="quiet">Your role, tools used, year</p>
+            <h3>The controller</h3>
+            <p>I developed the controllers with a LEGO SPIKE Prime set, and coded the game with Micah.</p>
           </div>
         </article>
         <article class="window" id="window-3">
-          <div class="window-bar"><i></i><i></i><i></i><span>project-3</span></div>
-          <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Project photo</span></div>
+          <div class="window-bar"><i></i><i></i><i></i><span>Fish Heaven</span></div>
+          <img class="ph" src="images/sketch-a-quarium-team.jpg" alt="The four team members in front of Fish Heaven on the projector" width="1200" height="900" loading="lazy">
           <div class="window-body">
-            <h3>Project title three</h3>
-            <p>One sentence on what you made and why it mattered.</p>
-            <p class="quiet">Your role, tools used, year</p>
+            <h3>Fish Heaven</h3>
+            <p>The leaderboard where every drawing lives on. Michael, Jack, me and Micah.</p>
           </div>
         </article>
       </div>
-      <div class="dock" role="group" aria-label="Bring a project to the front">
-        <button type="button" data-window="window-1" aria-label="Project one"><svg aria-hidden="true"><use href="#i-cube"/></svg></button>
-        <button type="button" data-window="window-2" aria-label="Project two"><svg aria-hidden="true"><use href="#i-chip"/></svg></button>
-        <button type="button" data-window="window-3" aria-label="Project three"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+      <div class="dock" role="group" aria-label="Bring a window to the front">
+        <button type="button" data-window="window-2" aria-label="The controller"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
+        <button type="button" data-window="window-1" aria-label="Sketch-A-Quarium"><svg aria-hidden="true"><use href="#i-pen"/></svg></button>
+        <button type="button" data-window="window-3" aria-label="Fish Heaven"><svg aria-hidden="true"><use href="#i-trophy"/></svg></button>
       </div>
     </section>
 
@@ -417,59 +447,48 @@
       </div>
       <div class="editor" data-tabs>
         <div class="editor-tabs" data-tablist aria-label="Projects">
-          <button type="button" data-tab="code-1">project-one.js</button>
-          <button type="button" data-tab="code-2">project-two.js</button>
-          <button type="button" data-tab="code-3">project-three.js</button>
+          <button type="button" data-tab="code-1">ascii-museum.js</button>
+          <button type="button" data-tab="code-2">topout.tsx</button>
         </div>
         <div class="editor-panel" id="code-1">
           <pre class="code"><code><b>const</b> project = {
-  title: <q>"Project title one"</q>,
-  year: <q>"Year"</q>,
-  builtWith: [<q>"Tool"</q>, <q>"Tool"</q>],
+  title: <q>"The ASCII Museum"</q>,
+  date: <q>"December 2026"</q>,
+  builtWith: [<q>"HTML"</q>, <q>"CSS"</q>, <q>"JavaScript"</q>],
+  ai: <q>"Claude"</q>,
 };
 
-<i>// What it does, in a line or two.</i>
-<i>// What you learned making it.</i>
+<i>// Seven paintings hang on the wall.</i>
+<i>// The Mona Lisa’s eyes follow you.</i>
+<i>// Tap The Scream to send rings through the sky.</i>
+<i>// Frogs hop around Monet’s pond.</i>
 
 <b>export default</b> project;</code></pre>
           <div class="preview">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>App screenshot</span></div>
-            <h3>Project title one</h3>
-            <p>One sentence on what it does and who it is for.</p>
+            <img class="ph" src="images/ascii-starry-night.jpg" alt="The Starry Night drawn in text characters" width="1920" height="1536" loading="lazy">
+            <h3>The ASCII Museum</h3>
+            <p>A virtual gallery of famous paintings redrawn as moving text characters. Click a painting to step inside it.</p>
+            <p class="links"><a href="https://khangngo-alt.github.io/ascii-museum/" target="_blank" rel="noopener">Visit the museum</a> <a href="vibe-coded/ascii-museum.html">How it was made</a></p>
           </div>
         </div>
         <div class="editor-panel" id="code-2">
           <pre class="code"><code><b>const</b> project = {
-  title: <q>"Project title two"</q>,
-  year: <q>"Year"</q>,
-  builtWith: [<q>"Tool"</q>, <q>"Tool"</q>],
+  title: <q>"Topout"</q>,
+  date: <q>"December 2026"</q>,
+  builtWith: [<q>"React"</q>, <q>"TypeScript"</q>, <q>"Tailwind"</q>, <q>"Supabase"</q>],
+  ai: <q>"Claude Code"</q>,
 };
 
-<i>// What it does, in a line or two.</i>
-<i>// What you learned making it.</i>
+<i>// Film a climb, trim it, log the grade.</i>
+<i>// Follow a feed of your friends’ sends.</i>
+<i>// Working prototype, not released yet.</i>
 
 <b>export default</b> project;</code></pre>
           <div class="preview">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>App screenshot</span></div>
-            <h3>Project title two</h3>
-            <p>One sentence on what it does and who it is for.</p>
-          </div>
-        </div>
-        <div class="editor-panel" id="code-3">
-          <pre class="code"><code><b>const</b> project = {
-  title: <q>"Project title three"</q>,
-  year: <q>"Year"</q>,
-  builtWith: [<q>"Tool"</q>, <q>"Tool"</q>],
-};
-
-<i>// What it does, in a line or two.</i>
-<i>// What you learned making it.</i>
-
-<b>export default</b> project;</code></pre>
-          <div class="preview">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>App screenshot</span></div>
-            <h3>Project title three</h3>
-            <p>One sentence on what it does and who it is for.</p>
+            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Screenshot coming soon</span></div>
+            <h3>Topout</h3>
+            <p>A bouldering app for filming your climbs, logging them, and sharing them with other climbers.</p>
+            <p class="links"><a href="vibe-coded/topout.html">See details</a> <a href="https://github.com/khangngo-alt/climbing-app" target="_blank" rel="noopener">Code on GitHub</a></p>
           </div>
         </div>
       </div>
@@ -484,32 +503,33 @@
       <div class="camera" data-tabs>
         <div class="viewfinder">
           <figure class="shot" id="shot-1">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Photo or video one</span></div>
-            <figcaption><h3>Shot title one</h3><p>Where it was, and what you were going for.</p></figcaption>
+            <video class="ph" controls playsinline preload="none" width="1280" height="720" poster="images/senior-sign-out.jpg" aria-label="BLA Signing Out video"><source src="videos/senior-sign-out.mp4" type="video/mp4"></video>
+            <figcaption><h3>BLA Signing Out</h3><p>My senior project: classmates sign out before graduation, as if writing on the camera lens. My first real video project, with 21K+ views on Instagram.</p>
+              <p class="links"><a href="https://www.instagram.com/reel/DZPYVm5uWmD/" target="_blank" rel="noopener">Watch on Instagram</a> <a href="content-creation/senior-sign-out.html">How I made it</a></p></figcaption>
           </figure>
           <figure class="shot" id="shot-2">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Photo or video two</span></div>
-            <figcaption><h3>Shot title two</h3><p>Where it was, and what you were going for.</p></figcaption>
+            <img class="ph" src="images/senior-sign-out-title.jpg" alt="The words Signing Out in cut-out magazine letters" width="1440" height="1080" loading="lazy">
+            <figcaption><h3>The title card</h3><p>I got the idea from social media and recreated it for my senior class. I taught myself DaVinci Resolve to edit it.</p></figcaption>
           </figure>
           <figure class="shot" id="shot-3">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Photo or video three</span></div>
-            <figcaption><h3>Shot title three</h3><p>Where it was, and what you were going for.</p></figcaption>
+            <img class="ph" src="images/senior-sign-out-orange.jpg" alt="An orange signature on the lens" width="1440" height="1080" loading="lazy">
+            <figcaption><h3>Signing the lens</h3><p>Classmates wrote on plexiglass in liquid chalk marker, right in front of the camera.</p></figcaption>
           </figure>
           <figure class="shot" id="shot-4">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Photo or video four</span></div>
-            <figcaption><h3>Shot title four</h3><p>Where it was, and what you were going for.</p></figcaption>
+            <img class="ph" src="images/senior-sign-out-blue.jpg" alt="A blue signature on the lens" width="1440" height="1080" loading="lazy">
+            <figcaption><h3>Behind the glass</h3><p>Friends held the plexiglass by its sides, out of view, so it looks like the lens itself.</p></figcaption>
           </figure>
           <figure class="shot" id="shot-5">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Photo or video five</span></div>
-            <figcaption><h3>Shot title five</h3><p>Where it was, and what you were going for.</p></figcaption>
+            <img class="ph" src="images/senior-sign-out-pink.jpg" alt="A pink signature on the lens" width="1440" height="1080" loading="lazy">
+            <figcaption><h3>Keeping it moving</h3><p>Everyone picked a marker color beforehand, and the Sony a6400 stayed on one tripod height.</p></figcaption>
           </figure>
         </div>
         <div class="film" data-tablist aria-label="Shots">
-          <button type="button" data-tab="shot-1" aria-label="Shot one"><svg aria-hidden="true"><use href="#i-image"/></svg><span>1</span></button>
-          <button type="button" data-tab="shot-2" aria-label="Shot two"><svg aria-hidden="true"><use href="#i-image"/></svg><span>2</span></button>
-          <button type="button" data-tab="shot-3" aria-label="Shot three"><svg aria-hidden="true"><use href="#i-image"/></svg><span>3</span></button>
-          <button type="button" data-tab="shot-4" aria-label="Shot four"><svg aria-hidden="true"><use href="#i-image"/></svg><span>4</span></button>
-          <button type="button" data-tab="shot-5" aria-label="Shot five"><svg aria-hidden="true"><use href="#i-image"/></svg><span>5</span></button>
+          <button type="button" data-tab="shot-1" aria-label="BLA Signing Out video"><img src="images/senior-sign-out.jpg" alt="" width="144" height="96" loading="lazy"><span>1</span></button>
+          <button type="button" data-tab="shot-2" aria-label="The title card"><img src="images/senior-sign-out-title.jpg" alt="" width="144" height="96" loading="lazy"><span>2</span></button>
+          <button type="button" data-tab="shot-3" aria-label="Signing the lens"><img src="images/senior-sign-out-orange.jpg" alt="" width="144" height="96" loading="lazy"><span>3</span></button>
+          <button type="button" data-tab="shot-4" aria-label="Behind the glass"><img src="images/senior-sign-out-blue.jpg" alt="" width="144" height="96" loading="lazy"><span>4</span></button>
+          <button type="button" data-tab="shot-5" aria-label="Keeping it moving"><img src="images/senior-sign-out-pink.jpg" alt="" width="144" height="96" loading="lazy"><span>5</span></button>
         </div>
       </div>
     </section>
@@ -522,54 +542,76 @@
       </div>
       <div class="sheets">
         <article class="sheet">
-          <p class="sheet-head">Start to end year</p>
+          <p class="sheet-head">2026 – present</p>
           <div class="sheet-body">
+            <img class="logo" src="images/tufts-logo.png" alt="" width="256" height="256" loading="lazy">
             <p class="quiet">Education</p>
-            <h3>School name</h3>
-            <p>Degree or program</p>
-            <ul class="months" aria-label="Months active"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li><li>Jul</li><li>Aug</li><li class="on">Sep</li><li class="on">Oct</li><li class="on">Nov</li><li class="on">Dec</li></ul>
+            <h3>Tufts University</h3>
+            <p>Undeclared, Somerville/Medford, MA</p>
+            <ul class="months years" aria-hidden="true"><li>’20</li><li>’21</li><li>’22</li><li>’23</li><li>’24</li><li>’25</li><li class="on">’26</li></ul>
             <ul>
-              <li>Something you did or learned</li>
-              <li>A result worth mentioning</li>
+              <li>Calc I–III, Physics I–II, CAD, Simple Robotics</li>
+              <li>Freshman Representative, Vietnamese Student Club</li>
+              <li>Competitive Rock Climbing, BEST Scholar</li>
+              <li>Dean’s List (2026)</li>
             </ul>
           </div>
         </article>
         <article class="sheet">
-          <p class="sheet-head">Start to end year</p>
+          <p class="sheet-head">July – August 2025</p>
           <div class="sheet-body">
+            <img class="logo" src="images/sophia-logo.png" alt="" width="256" height="256" loading="lazy">
             <p class="quiet">Education</p>
-            <h3>School name</h3>
-            <p>Degree or program</p>
-            <ul class="months" aria-label="Months active"><li class="on">Jan</li><li class="on">Feb</li><li class="on">Mar</li><li class="on">Apr</li><li class="on">May</li><li class="on">Jun</li><li>Jul</li><li>Aug</li><li>Sep</li><li>Oct</li><li>Nov</li><li>Dec</li></ul>
+            <h3>Sophia University</h3>
+            <p>CIEE HS Study Abroad Program, Tokyo, Japan</p>
+            <ul class="months" aria-label="Months in 2025"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li>Jun</li><li class="on">Jul</li><li class="on">Aug</li><li>Sep</li><li>Oct</li><li>Nov</li><li>Dec</li></ul>
             <ul>
-              <li>Something you did or learned</li>
-              <li>A result worth mentioning</li>
+              <li>Studied Japanese language and culture</li>
+              <li>Global Navigator Scholarship recipient</li>
             </ul>
           </div>
         </article>
         <article class="sheet">
-          <p class="sheet-head">Start to end year</p>
+          <p class="sheet-head">2020 – 2026</p>
+          <div class="sheet-body">
+            <img class="logo" src="images/boston-latin-academy-logo.png" alt="" width="256" height="256" loading="lazy">
+            <p class="quiet">Education</p>
+            <h3>Boston Latin Academy</h3>
+            <p>High school diploma, Boston, MA</p>
+            <ul class="months years" aria-hidden="true"><li class="on">’20</li><li class="on">’21</li><li class="on">’22</li><li class="on">’23</li><li class="on">’24</li><li class="on">’25</li><li class="on">’26</li></ul>
+            <ul>
+              <li>Varsity Track &amp; Field (captain), Varsity Cross Country</li>
+              <li>National Honor Society</li>
+              <li>Gardening Club Vice-President</li>
+            </ul>
+          </div>
+        </article>
+        <article class="sheet">
+          <p class="sheet-head">July 2022 – June 2026</p>
+          <div class="sheet-body">
+            <img class="logo" src="images/boston-little-saigon-logo.png" alt="" width="256" height="256" loading="lazy">
+            <p class="quiet">Experience</p>
+            <h3>Boston Little Saigon</h3>
+            <p>Community Intern, Dorchester, MA</p>
+            <ul class="months years" aria-hidden="true"><li>’20</li><li>’21</li><li class="on">’22</li><li class="on">’23</li><li class="on">’24</li><li class="on">’25</li><li class="on">’26</li></ul>
+            <ul>
+              <li>Led 50+ volunteers at the day-long BLSG Night Market</li>
+              <li>Co-led a Christmas drive that packaged hundreds of presents for local youth</li>
+              <li>Managed 8 teens running Saigon Swirl, a summer froyo business</li>
+            </ul>
+          </div>
+        </article>
+        <article class="sheet">
+          <p class="sheet-head">2020 – 2026</p>
           <div class="sheet-body">
             <p class="quiet">Experience</p>
-            <h3>Company name</h3>
-            <p>Your role</p>
-            <ul class="months" aria-label="Months active"><li>Jan</li><li>Feb</li><li>Mar</li><li>Apr</li><li>May</li><li class="on">Jun</li><li class="on">Jul</li><li class="on">Aug</li><li>Sep</li><li>Oct</li><li>Nov</li><li>Dec</li></ul>
+            <h3>Ngo Electrical</h3>
+            <p>Electrician Assistant, Boston, MA</p>
+            <ul class="months years" aria-hidden="true"><li class="on">’20</li><li class="on">’21</li><li class="on">’22</li><li class="on">’23</li><li class="on">’24</li><li class="on">’25</li><li class="on">’26</li></ul>
             <ul>
-              <li>Something you did or learned</li>
-              <li>A result worth mentioning</li>
-            </ul>
-          </div>
-        </article>
-        <article class="sheet">
-          <p class="sheet-head">Start to end year</p>
-          <div class="sheet-body">
-            <p class="quiet">Experience</p>
-            <h3>Company name</h3>
-            <p>Your role</p>
-            <ul class="months" aria-label="Months active"><li class="on">Jan</li><li class="on">Feb</li><li class="on">Mar</li><li class="on">Apr</li><li class="on">May</li><li class="on">Jun</li><li class="on">Jul</li><li class="on">Aug</li><li class="on">Sep</li><li class="on">Oct</li><li class="on">Nov</li><li class="on">Dec</li></ul>
-            <ul>
-              <li>Something you did or learned</li>
-              <li>A result worth mentioning</li>
+              <li>Worked on 7 residential homes</li>
+              <li>Residential wiring, electrical installations, plumbing and HVAC</li>
+              <li>Landscaping and powerwashing</li>
             </ul>
           </div>
         </article>
@@ -585,39 +627,15 @@
       <div class="cabinet" data-tabs>
         <div class="certs">
           <article class="cert" id="cert-1">
-            <p class="quiet">Certificate of completion</p>
-            <h3>Certificate title one</h3>
-            <p>Awarded to Your Name by the issuing organization</p>
-            <p class="cert-date">Month and year</p>
-            <svg class="seal" viewBox="0 0 60 80" aria-hidden="true"><path d="M18 44l-8 32 20-10 20 10-8-32z" fill="#6e1a2b"/><circle cx="30" cy="28" r="26" fill="#e0b64c"/><circle cx="30" cy="28" r="18" fill="#f3d98d"/></svg>
+            <a href="documents/ciee-japan-certificate.pdf" target="_blank" rel="noopener" aria-label="Open the CIEE certificate of completion, Japanese Language and Culture in Tokyo, Summer 2025 (PDF)"><img src="images/ciee-japan-certificate.jpg" alt="CIEE certificate of completion, Japanese Language and Culture in Tokyo, Summer 2025" width="1100" height="850" loading="lazy"></a>
           </article>
           <article class="cert" id="cert-2">
-            <p class="quiet">Certificate of completion</p>
-            <h3>Certificate title two</h3>
-            <p>Awarded to Your Name by the issuing organization</p>
-            <p class="cert-date">Month and year</p>
-            <svg class="seal" viewBox="0 0 60 80" aria-hidden="true"><path d="M18 44l-8 32 20-10 20 10-8-32z" fill="#6e1a2b"/><circle cx="30" cy="28" r="26" fill="#e0b64c"/><circle cx="30" cy="28" r="18" fill="#f3d98d"/></svg>
-          </article>
-          <article class="cert" id="cert-3">
-            <p class="quiet">Certificate of completion</p>
-            <h3>Certificate title three</h3>
-            <p>Awarded to Your Name by the issuing organization</p>
-            <p class="cert-date">Month and year</p>
-            <svg class="seal" viewBox="0 0 60 80" aria-hidden="true"><path d="M18 44l-8 32 20-10 20 10-8-32z" fill="#6e1a2b"/><circle cx="30" cy="28" r="26" fill="#e0b64c"/><circle cx="30" cy="28" r="18" fill="#f3d98d"/></svg>
-          </article>
-          <article class="cert" id="cert-4">
-            <p class="quiet">Certificate of completion</p>
-            <h3>Certificate title four</h3>
-            <p>Awarded to Your Name by the issuing organization</p>
-            <p class="cert-date">Month and year</p>
-            <svg class="seal" viewBox="0 0 60 80" aria-hidden="true"><path d="M18 44l-8 32 20-10 20 10-8-32z" fill="#6e1a2b"/><circle cx="30" cy="28" r="26" fill="#e0b64c"/><circle cx="30" cy="28" r="18" fill="#f3d98d"/></svg>
+            <a href="documents/theater-safety-certificate.pdf" target="_blank" rel="noopener" aria-label="Open the NFHS Theater Safety certificate of completion, September 2025 (PDF)"><img src="images/theater-safety-certificate.jpg" alt="NFHS Theater Safety certificate of completion, September 2025" width="1100" height="850" loading="lazy"></a>
           </article>
         </div>
         <div class="folders" data-tablist aria-label="Certificates">
-          <button type="button" data-tab="cert-1">Certificate one</button>
-          <button type="button" data-tab="cert-2">Certificate two</button>
-          <button type="button" data-tab="cert-3">Certificate three</button>
-          <button type="button" data-tab="cert-4">Certificate four</button>
+          <button type="button" data-tab="cert-1">CIEE Japan, Summer 2025</button>
+          <button type="button" data-tab="cert-2">Theater Safety, September 2025</button>
         </div>
         <div class="drawer-front" aria-hidden="true"><i></i></div>
       </div>
@@ -630,25 +648,21 @@
         <h2 id="award-title">Awards</h2>
       </div>
       <div class="gallery">
-        <article class="frame frame-1">
+        <article class="frame">
           <div class="frame-art"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-trophy"/></svg></div>
-          <div class="placard"><h3>Award title one</h3><p>Who gave it, year</p></div>
+          <div class="placard"><h3>APIA Scholar</h3><p>2026</p></div>
         </article>
-        <article class="frame frame-2">
+        <article class="frame">
           <div class="frame-art"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-medal"/></svg></div>
-          <div class="placard"><h3>Award title two</h3><p>Who gave it, year</p></div>
+          <div class="placard"><h3>Janey Scholar</h3><p>2026</p></div>
         </article>
-        <article class="frame frame-3">
+        <article class="frame">
           <div class="frame-art"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-star"/></svg></div>
-          <div class="placard"><h3>Award title three</h3><p>Who gave it, year</p></div>
+          <div class="placard"><h3>Dean’s List</h3><p>Tufts University, 2026</p></div>
         </article>
-        <article class="frame frame-4">
+        <article class="frame">
           <div class="frame-art"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-laurel"/></svg></div>
-          <div class="placard"><h3>Award title four</h3><p>Who gave it, year</p></div>
-        </article>
-        <article class="frame frame-5">
-          <div class="frame-art"><svg viewBox="0 0 80 80" aria-hidden="true"><use href="#i-medal"/></svg></div>
-          <div class="placard"><h3>Award title five</h3><p>Who gave it, year</p></div>
+          <div class="placard"><h3>Global Navigator Scholarship</h3><p>CIEE, 2025</p></div>
         </article>
       </div>
     </section>
@@ -662,37 +676,35 @@
       <div class="climb" data-tabs>
         <div class="wall" data-tablist aria-label="Holds">
           <svg class="route" viewBox="0 0 100 100" preserveAspectRatio="none" aria-hidden="true"><path d="M20 82L44 65 24 44 58 30 40 12"/></svg>
-          <button type="button" class="hold h1" style="left:20%;top:82%" data-tab="note-1" aria-label="How you started"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M8 30C2 14 22 2 44 6s40 12 36 30-22 26-42 24S14 48 8 30z"/><circle cx="43" cy="32" r="6"/></svg></button>
-          <button type="button" class="hold h2" style="left:44%;top:65%" data-tab="note-2" aria-label="Favorite climb"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M6 40C4 18 26 4 48 8c18 4 38 18 32 34S14 62 6 40z"/><circle cx="43" cy="32" r="6"/></svg></button>
-          <button type="button" class="hold h3" style="left:24%;top:44%" data-tab="note-3" aria-label="Hardest send"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M10 20c14-18 52-16 64 0 10 14-4 40-28 40S-2 38 10 20z"/><circle cx="43" cy="32" r="6"/></svg></button>
-          <button type="button" class="hold h4" style="left:58%;top:30%" data-tab="note-4" aria-label="Team or crew"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M4 36C10 8 40 0 62 10s24 36 6 46-70 8-64-20z"/><circle cx="43" cy="32" r="6"/></svg></button>
-          <button type="button" class="hold h5" style="left:40%;top:12%" data-tab="note-5" aria-label="Next goal"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M8 24C18 4 60 0 76 18s0 42-32 42S0 44 8 24z"/><circle cx="43" cy="32" r="6"/></svg></button>
+          <button type="button" class="hold h1" style="left:20%;top:82%" data-tab="note-1" aria-label="On the team"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M8 30C2 14 22 2 44 6s40 12 36 30-22 26-42 24S14 48 8 30z"/><circle cx="43" cy="32" r="6"/></svg></button>
+          <button type="button" class="hold h2" style="left:44%;top:65%" data-tab="note-2" aria-label="Topout"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M6 40C4 18 26 4 48 8c18 4 38 18 32 34S14 62 6 40z"/><circle cx="43" cy="32" r="6"/></svg></button>
+          <button type="button" class="hold h3" style="left:24%;top:44%" data-tab="note-3" aria-label="Why I climb"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M10 20c14-18 52-16 64 0 10 14-4 40-28 40S-2 38 10 20z"/><circle cx="43" cy="32" r="6"/></svg></button>
+          <button type="button" class="hold h4" style="left:58%;top:30%" data-tab="note-4" aria-label="Off the wall"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M4 36C10 8 40 0 62 10s24 36 6 46-70 8-64-20z"/><circle cx="43" cy="32" r="6"/></svg></button>
+          <button type="button" class="hold h5" style="left:40%;top:12%" data-tab="note-5" aria-label="Favorite climb"><svg viewBox="0 0 88 66" aria-hidden="true"><path d="M8 24C18 4 60 0 76 18s0 42-32 42S0 44 8 24z"/><circle cx="43" cy="32" r="6"/></svg></button>
         </div>
         <div class="notes">
           <article class="note" id="note-1">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Climbing photo</span></div>
-            <h3>How you started</h3>
-            <p>A few sentences go here.</p>
+            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Climbing photo coming soon</span></div>
+            <h3>On the team</h3>
+            <p>I’m part of the rock climbing team at Tufts.</p>
           </article>
           <article class="note" id="note-2">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Climbing photo</span></div>
-            <h3>Favorite climb</h3>
-            <p>A few sentences go here.</p>
+            <h3>Topout</h3>
+            <p>I’m building a bouldering app for filming your climbs, logging them, and sharing them with other climbers.</p>
+            <p class="links"><a href="vibe-coded/topout.html">See Topout</a></p>
           </article>
           <article class="note" id="note-3">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Climbing photo</span></div>
-            <h3>Hardest send</h3>
-            <p>A few sentences go here.</p>
+            <h3>Why I climb</h3>
+            <p>I enjoy challenging myself both culturally and physically.</p>
           </article>
           <article class="note" id="note-4">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Climbing photo</span></div>
-            <h3>Team or crew</h3>
-            <p>A few sentences go here.</p>
+            <h3>Off the wall</h3>
+            <p>When I’m not climbing: hiking, backpacking, travel and spontaneous side quests.</p>
           </article>
           <article class="note" id="note-5">
-            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Climbing photo</span></div>
-            <h3>Next goal</h3>
-            <p>A few sentences go here.</p>
+            <div class="ph"><svg aria-hidden="true"><use href="#i-image"/></svg><span>Climbing photo coming soon</span></div>
+            <h3>Favorite climb</h3>
+            <p>Coming soon.</p>
           </article>
         </div>
       </div>
