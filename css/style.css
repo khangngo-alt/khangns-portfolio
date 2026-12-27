@@ -162,6 +162,13 @@ figcaption p { margin: 0; color: var(--text); font-size: 1.125rem; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--pale); }
 .back-link { padding: 1rem 0 4.5rem; }
 
+/* "See more" button that opens the rest of a gallery */
+.more { margin-top: 1.5rem; }
+.more summary { cursor: pointer; list-style: none; }
+.more summary::-webkit-details-marker { display: none; }
+.more .gallery { margin-top: 1.5rem; }
+.more[open] .when-closed, .more:not([open]) .when-open { display: none; }
+
 /* ---------- Gallery photo viewer ---------- */
 .zoom { display: block; cursor: zoom-in; }
 .zoom:hover img { border-color: var(--navy); }
