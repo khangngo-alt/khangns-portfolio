@@ -323,15 +323,17 @@ html:not(.js) :is([data-tablist], .dock) { display: none; }
 .js .note.is-on { display: block; animation: pop 0.3s cubic-bezier(0.3, 1.5, 0.5, 1); transform-origin: var(--from, 0%) var(--tip, 50%); }
 /* The speech bubble's pointer */
 .js .note::after { content: ""; position: absolute; top: var(--tip, 50%); left: var(--from, 0%); width: 1.4rem; height: 1.4rem; background: #fff; transform: translate(-50%, -50%) rotate(45deg); }
-/* A tall photo beside a longer note */
+/* A photo beside a longer note: tall, or square with .note-square */
 .js .notes:has(.note-tall.is-on) { width: min(27rem, 38vw); }
 .js .note-tall.is-on { display: grid; grid-template-columns: 9rem 1fr; grid-template-rows: auto auto 1fr; column-gap: 0.9rem; }
 .js .note-tall .ph { grid-row: 1 / 4; aspect-ratio: 9 / 19; object-position: 50% 0 !important; }
+.js .note-square .ph { object-position: 50% 30% !important; }
 .js .note-tall .ph + h3 { margin-top: 0; }
 @media (max-width: 80rem) {
   .js .note-tall.is-on { grid-template-columns: 7.5rem 1fr; }
   .js .note-tall p { font-size: 0.8125rem; line-height: 1.5; }
 }
+.js .note-square.note-tall .ph { aspect-ratio: 1; }
 @keyframes pop { from { opacity: 0; transform: scale(0.6); } }
 .moves { position: absolute; bottom: 1rem; left: 50%; z-index: 1; display: flex; gap: 0.6rem; transform: translateX(-50%); }
 .moves button { min-width: 8rem; min-height: 2.75rem; padding: 0.4rem 1.2rem; border: 2px solid #fff; border-radius: 2rem; background: transparent; color: #fff; font-weight: 600; }
@@ -359,6 +361,7 @@ html:not(.js) .moves { display: none; }
     .js .notes { height: 15.5rem; margin-top: -1.5rem; }
     .js .note-tall:has(.ph).is-on { display: block; }
     .js .note-tall .ph { float: left; width: 5.25rem; margin: 0 0.75rem 0.25rem 0; }
+    .js .note-square.note-tall .ph { width: 6.5rem; }
     .js .note-tall p { font-size: 0.8125rem; line-height: 1.45; }
     .js .note-tall .photo-credit { margin-top: 0.25rem; font-size: 0.6875rem; }
   }
