@@ -129,6 +129,11 @@ a:hover { text-decoration-thickness: 2px; }
 .facts dd { margin: 0; }
 .detail { padding: 2.5rem 0; }
 .detail h2 { margin-bottom: 1rem; font-size: 1.875rem; }
+.detail > h3 { margin: 1.75rem 0 0.75rem; }
+.steps { margin: 0; padding-left: 1.5rem; max-width: var(--text-width); }
+.steps li { margin-bottom: 0.6rem; }
+.steps li::marker { color: var(--slate); }
+.steps strong { color: var(--navy); font-weight: 500; }
 figure { margin: 2rem 0 0; }
 figure img { width: 100%; }
 figure video { display: block; width: 100%; height: auto; aspect-ratio: 16 / 9; background: var(--navy); }
