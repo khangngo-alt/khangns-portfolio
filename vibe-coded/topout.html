@@ -4,8 +4,8 @@
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
   <!-- EDIT: browser tab title and search description -->
-  <title>Project Title One | Khang N Ngo</title>
-  <meta name="description" content="Project Title One, a vibe-coded project by Khang N Ngo.">
+  <title>Topout | Khang N Ngo</title>
+  <meta name="description" content="Topout, a vibe-coded bouldering app by Khang N Ngo.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Playfair+Display:wght@700&amp;display=swap">
@@ -41,37 +41,59 @@
   </header>
 
   <main id="main">
-    <!-- EDIT: banner image, title and facts. For a code link, copy the title-row block from projects/sketch-a-quarium.html -->
+    <!-- EDIT: replace the banner and gallery placeholders with photos -->
     <img class="banner" src="../images/banner.svg" alt="" width="1600" height="600">
     <div class="container page-intro">
-      <h1>Project Title One</h1>
-      <p class="role">Vibe-coded project</p>
+      <div class="title-row">
+        <h1>Topout</h1>
+        <a class="button" href="https://github.com/khangngo-alt/climbing-app">View code on GitHub</a>
+      </div>
+      <p class="role">Vibe-coded climbing app</p>
       <dl class="facts">
-        <div><dt>Date</dt><dd>Month Year</dd></div>
-        <div><dt>Time spent</dt><dd>Hours or days</dd></div>
-        <div><dt>AI tools</dt><dd>Tool, Tool</dd></div>
+        <div><dt>Date</dt><dd>December 2026</dd></div>
+        <div><dt>AI tools</dt><dd>Claude Code</dd></div>
+        <div><dt>Built with</dt><dd>React, TypeScript, Tailwind, Supabase</dd></div>
+        <div><dt>Status</dt><dd>Working prototype, not released yet</dd></div>
       </dl>
     </div>
 
-    <!-- EDIT: the story of the project. Delete any section you do not need. -->
     <section class="container detail">
       <h2>Overview</h2>
-      <p>What was the idea, and what made you want to try it?</p>
+      <p>Topout is a bouldering app for filming your climbs, logging them, and sharing them with other climbers. The idea: prop your phone up, film your attempts, and see what your friends are sending.</p>
+      <ul>
+        <li>Film or upload a climb, trim the clip, and add the grade, result, number of attempts and hold color.</li>
+        <li>Add a caption and a song, then post it or save it as a draft.</li>
+        <li>Follow a feed of climbs, with likes, comments, groups and messages.</li>
+        <li>Look back at your own climbs in a log and on your profile.</li>
+      </ul>
     </section>
 
     <section class="container detail">
       <h2>What the AI Did</h2>
-      <p>Summarize which parts the AI built, what you asked for, and what you changed.</p>
+      <p>Claude wrote the first prototype, and Claude Code built it up from there in rounds:</p>
+      <ul>
+        <li>The camera, trimming and posting steps</li>
+        <li>The feed, profile, groups and messages</li>
+        <li>Accounts and online storage for posts and clips</li>
+        <li>Several redesigns of the look, including a logo drawn as climbing holds</li>
+        <li>Automatic tests that click through the app and check the rules that keep private data private</li>
+      </ul>
     </section>
 
     <section class="container detail">
       <h2>How It Works</h2>
-      <p>Explain the main pieces and how they fit together, in plain words.</p>
+      <ul>
+        <li><strong>The app:</strong> React and TypeScript draw the screens. It runs in a web browser for now and is designed to be wrapped as an iPhone app later.</li>
+        <li><strong>The data:</strong> with an account, posts and shared clips are stored online with a service called Supabase. Without one, a demo keeps everything on your device.</li>
+        <li><strong>Privacy:</strong> the database checks who is asking before it hands anything over, so climbers can’t read each other’s private logs.</li>
+        <li><strong>Bad signal:</strong> changes wait in a queue on the phone and are sent when the connection comes back.</li>
+      </ul>
     </section>
 
+    <!-- EDIT: what you learned and how you could use it in future projects -->
     <section class="container detail">
       <h2>What I Learned</h2>
-      <p>What do you understand now, and how could you use it in future projects?</p>
+      <p>Coming soon.</p>
     </section>
 
     <section class="container detail">

@@ -208,3 +208,6 @@ html:has(.viewer[open]) { overflow: hidden; }
   .project-row { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
+
+/* Space between a list and the paragraph after it */
+.detail ul + p { margin-top: 1rem; }
