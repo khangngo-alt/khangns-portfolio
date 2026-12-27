@@ -172,6 +172,8 @@ figcaption p { margin: 0; color: var(--text); font-size: 1.125rem; }
 .figure-pair figure { margin: 0; }
 .figure-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
 .gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+/* Three per row instead of four, so six photos make two even rows */
+.gallery-three { grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); }
 .gallery figure { margin: 0; }
 .gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; border: 1px solid var(--pale); }
 .back-link { padding: 1rem 0 4.5rem; }
