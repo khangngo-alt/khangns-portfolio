@@ -90,12 +90,20 @@ a:hover { text-decoration-thickness: 2px; }
 .card-body { padding: 1.25rem; }
 .card p { margin: 0.5rem 0 0; }
 
-/* ---------- Home: education and experience ---------- */
-.entry { display: grid; grid-template-columns: 4rem 1fr; gap: 1.5rem; padding: 2rem 0; border-top: 1px solid var(--pale); }
+/* ---------- Home: education and experience timelines ---------- */
+.timelines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
+.timelines h2 { font-style: italic; font-weight: 400; text-align: center; }
+.timeline { border-left: 1px solid var(--navy); }
+.entry { padding: 0 0 2.5rem 1.25rem; }
 .entry:last-child { padding-bottom: 0; }
-.entry-logo { width: 4rem; height: 4rem; object-fit: contain; }
-.entry .date { margin: 0; color: var(--slate); }
-.entry .subtitle { margin: 0.25rem 0 0.75rem; }
+.entry .date { margin: 0 0 0.35rem; color: var(--slate); }
+.entry-head { position: relative; display: flex; align-items: flex-start; justify-content: space-between; gap: 1rem; margin-bottom: 0.75rem; }
+/* The dot on the line, level with the school or company name */
+.entry-head::before { content: ""; position: absolute; top: 0.5rem; left: calc(-1.25rem - 0.5px); width: 0.7rem; height: 0.7rem; border-radius: 50%; background: var(--navy); transform: translateX(-50%); }
+.entry h3 { font-family: var(--font-body); font-size: 1.1875rem; font-weight: 500; line-height: 1.4; }
+.entry .subtitle { margin: 0.15rem 0 0; font-style: italic; }
+.entry-logo { flex: none; width: 4rem; height: 4rem; object-fit: contain; }
+.entry h4 { margin: 0.75rem 0 0.25rem; color: var(--navy); font-size: 1.125rem; font-weight: 500; }
 
 /* ---------- Home: skills, awards, interests ---------- */
 .skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 3rem; }
@@ -138,6 +146,8 @@ figcaption { margin-top: 0.5rem; color: var(--slate); font-size: 1rem; }
 
 /* ---------- Tablets and phones ---------- */
 @media (max-width: 60rem) {
+  .timelines { grid-template-columns: 1fr; gap: 3.5rem; }
+  .timelines h2 { text-align: left; }
   /* The menu only collapses when JavaScript is running to open it again. */
   .js .site-nav { display: none; flex-basis: 100%; padding-bottom: 1rem; }
   .js .site-nav.is-open { display: block; }
@@ -149,8 +159,6 @@ figcaption { margin-top: 0.5rem; color: var(--slate); font-size: 1rem; }
   .section { padding: 3.5rem 0; }
   .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
   .hero img { order: -1; max-width: 16rem; }
-  .entry { grid-template-columns: 3rem 1fr; gap: 1rem; }
-  .entry-logo { width: 3rem; height: 3rem; }
   .project-row { grid-template-columns: 1fr; gap: 1.5rem; }
 }
 @media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }

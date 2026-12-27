@@ -8,7 +8,7 @@
   <meta name="description" content="Portfolio of Your Name: projects, experience and skills.">
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Playfair+Display:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:ital,wght@0,400;0,500;1,400&amp;family=Playfair+Display:ital,wght@0,700;1,400&amp;display=swap">
   <link rel="stylesheet" href="css/style.css">
   <script src="js/main.js" defer></script>
 </head>
@@ -86,88 +86,114 @@
       </div>
     </section>
 
-    <!-- EDIT: education. Copy an <article> block to add another. -->
+    <!-- EDIT: education and experience, side by side. Copy an <article> block to add another entry. -->
     <section class="section" id="education">
-      <div class="container">
-        <h2>Education</h2>
-        <article class="entry">
-          <img class="entry-logo" src="images/tufts-logo.png" alt="" width="256" height="256">
-          <div>
-            <p class="date">2026 – Present</p>
-            <h3>Tufts University</h3>
-            <p class="subtitle">Undeclared, Somerville/Medford, MA</p>
-            <ul>
-              <li>Coursework: Calc I–III, Physics I–II, CAD (SolidWorks &amp; Onshape), Simple Robotics</li>
-              <li>Involvement: Vietnamese Student Association FREP (Freshman Representative), Competitive Rock Climbing, BEST Scholar</li>
-              <li>Awards: Dean’s List (2026)</li>
-            </ul>
+      <div class="container timelines">
+        <div>
+          <h2>Education</h2>
+          <div class="timeline">
+            <article class="entry">
+              <p class="date">2026 – Present</p>
+              <div class="entry-head">
+                <div>
+                  <h3>Tufts University – Somerville/Medford, MA</h3>
+                  <p class="subtitle">Undeclared</p>
+                </div>
+                <img class="entry-logo" src="images/tufts-logo.png" alt="" width="256" height="256">
+              </div>
+              <h4>Coursework</h4>
+              <ul>
+                <li>Calc I–III, Physics I–II, CAD (SolidWorks &amp; Onshape), Simple Robotics</li>
+              </ul>
+              <h4>Involvement</h4>
+              <ul>
+                <li>Vietnamese Student Association
+                  <ul>
+                    <li>FREP (Freshman Representative)</li>
+                  </ul>
+                </li>
+                <li>Competitive Rock Climbing</li>
+                <li>BEST Scholar</li>
+              </ul>
+              <h4>Awards</h4>
+              <ul>
+                <li>Dean’s List (2026)</li>
+              </ul>
+            </article>
+            <article class="entry">
+              <p class="date">July – August 2025</p>
+              <div class="entry-head">
+                <div>
+                  <h3>Sophia University – Tokyo, Japan</h3>
+                  <p class="subtitle">CIEE HS Study Abroad Program</p>
+                </div>
+                <img class="entry-logo" src="images/sophia-logo.png" alt="" width="256" height="256">
+              </div>
+              <ul>
+                <li>Studied Japanese Language &amp; Culture</li>
+                <li>Global Navigator Scholarship Recipient</li>
+                <li><a href="documents/ciee-japan-certificate.pdf">Certificate of completion (PDF)</a></li>
+              </ul>
+            </article>
+            <article class="entry">
+              <p class="date">2020 – 2026</p>
+              <div class="entry-head">
+                <div>
+                  <h3>Boston Latin Academy – Boston, MA</h3>
+                  <p class="subtitle">High School Diploma</p>
+                </div>
+                <img class="entry-logo" src="images/boston-latin-academy-logo.png" alt="" width="256" height="256">
+              </div>
+              <ul>
+                <li>Varsity Track &amp; Field (Captain), Varsity Cross Country</li>
+                <li>National Honor Society</li>
+                <li>BGLS Scholarship Recipient</li>
+                <li>Gardening Club Vice-President</li>
+              </ul>
+            </article>
           </div>
-        </article>
-        <article class="entry">
-          <img class="entry-logo" src="images/sophia-logo.png" alt="" width="256" height="256">
-          <div>
-            <p class="date">July – August 2025</p>
-            <h3>Sophia University</h3>
-            <p class="subtitle">CIEE HS Study Abroad Program, Tokyo, Japan</p>
-            <ul>
-              <li>Studied Japanese Language &amp; Culture</li>
-              <li>Global Navigator Scholarship Recipient</li>
-              <li><a href="documents/ciee-japan-certificate.pdf">Certificate of completion (PDF)</a></li>
-            </ul>
-          </div>
-        </article>
-        <article class="entry">
-          <img class="entry-logo" src="images/boston-latin-academy-logo.png" alt="" width="256" height="256">
-          <div>
-            <p class="date">2020 – 2026</p>
-            <h3>Boston Latin Academy</h3>
-            <p class="subtitle">High School Diploma, Boston, MA</p>
-            <ul>
-              <li>Varsity Track &amp; Field (Captain), Varsity Cross Country</li>
-              <li>National Honor Society</li>
-              <li>BGLS Scholarship Recipient</li>
-              <li>Gardening Club Vice-President</li>
-            </ul>
-          </div>
-        </article>
-      </div>
-    </section>
+        </div>
 
-    <!-- EDIT: experience. Copy an <article> block to add another. -->
-    <section class="section section-tint" id="experience">
-      <div class="container">
-        <h2>Experience</h2>
-        <article class="entry">
-          <img class="entry-logo" src="images/logo.svg" alt="" width="200" height="200">
-          <div>
-            <p class="date">Month Year – Present</p>
-            <h3>Company Name One</h3>
-            <p class="subtitle">Your Role, City</p>
-            <ul>
-              <li>What you were responsible for</li>
-              <li>Something you built, improved or solved</li>
-              <li>A result, with a number if you have one</li>
-            </ul>
+        <div id="experience">
+          <h2>Experience</h2>
+          <div class="timeline">
+            <article class="entry">
+              <p class="date">Month Year – Present</p>
+              <div class="entry-head">
+                <div>
+                  <h3>Company Name One – City</h3>
+                  <p class="subtitle">Your Role</p>
+                </div>
+                <img class="entry-logo" src="images/logo.svg" alt="" width="200" height="200">
+              </div>
+              <ul>
+                <li>What you were responsible for</li>
+                <li>Something you built, improved or solved</li>
+                <li>A result, with a number if you have one</li>
+              </ul>
+            </article>
+            <article class="entry">
+              <p class="date">Month Year – Month Year</p>
+              <div class="entry-head">
+                <div>
+                  <h3>Company Name Two – City</h3>
+                  <p class="subtitle">Your Role</p>
+                </div>
+                <img class="entry-logo" src="images/logo.svg" alt="" width="200" height="200">
+              </div>
+              <ul>
+                <li>What you were responsible for</li>
+                <li>Something you built, improved or solved</li>
+                <li>A result, with a number if you have one</li>
+              </ul>
+            </article>
           </div>
-        </article>
-        <article class="entry">
-          <img class="entry-logo" src="images/logo.svg" alt="" width="200" height="200">
-          <div>
-            <p class="date">Month Year – Month Year</p>
-            <h3>Company Name Two</h3>
-            <p class="subtitle">Your Role, City</p>
-            <ul>
-              <li>What you were responsible for</li>
-              <li>Something you built, improved or solved</li>
-              <li>A result, with a number if you have one</li>
-            </ul>
-          </div>
-        </article>
+        </div>
       </div>
     </section>
 
     <!-- EDIT: skills. Levels are plain text, so use any wording you like. -->
-    <section class="section" id="skills">
+    <section class="section section-tint" id="skills">
       <div class="container">
         <h2>Skills</h2>
         <div class="skill-grid">
@@ -208,7 +234,7 @@
     </section>
 
     <!-- EDIT: awards and interests -->
-    <section class="section section-tint" id="awards">
+    <section class="section" id="awards">
       <div class="container two-column">
         <div>
           <h2>Awards</h2>
