@@ -1,0 +1,105 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: browser tab title and search description -->
+  <title>Project Title Three | Your Name</title>
+  <meta name="description" content="Project Title Three, a project by Your Name.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Playfair+Display:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="../css/style.css">
+  <script src="../js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- EDIT: your name -->
+      <a class="site-name" href="../index.html">Your Name</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="../index.html">Home</a></li>
+          <li><a href="../projects.html" aria-current="true">Projects</a></li>
+          <li><a href="../index.html#education">Education &amp; Experience</a></li>
+          <li><a href="../index.html#skills">Skills</a></li>
+          <li><a href="../index.html#awards">Awards &amp; Interests</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- EDIT: banner image, title, role and facts -->
+    <img class="banner" src="../images/banner.svg" alt="" width="1600" height="600">
+    <div class="container page-intro">
+      <h1>Project Title Three</h1>
+      <p class="role">Your role, Team or course</p>
+      <dl class="facts">
+        <div><dt>Date</dt><dd>Month Year</dd></div>
+        <div><dt>Location</dt><dd>City, Country</dd></div>
+        <div><dt>Tools</dt><dd>Tool, Tool, Tool</dd></div>
+      </dl>
+    </div>
+
+    <!-- EDIT: the story of the project. Delete any section you do not need. -->
+    <section class="container detail">
+      <h2>Overview</h2>
+      <p>What was the problem or goal? Who was it for, and what did you set out to make?</p>
+      <p>Describe your part in it, especially if you worked in a team.</p>
+    </section>
+
+    <section class="container detail">
+      <h2>Process</h2>
+      <p>Explain how you approached it: early ideas, decisions you made, and what you changed along the way.</p>
+      <div class="figure-pair">
+        <figure>
+          <img src="../images/project.svg" alt="Describe this image" width="800" height="600">
+          <figcaption>Caption: an early sketch or first version</figcaption>
+        </figure>
+        <figure>
+          <img src="../images/project.svg" alt="Describe this image" width="800" height="600">
+          <figcaption>Caption: a later version, and what changed</figcaption>
+        </figure>
+      </div>
+    </section>
+
+    <section class="container detail">
+      <h2>Result</h2>
+      <p>How did it turn out? Include numbers if you have them, and what you would do differently next time.</p>
+    </section>
+
+    <section class="container detail">
+      <h2>Gallery</h2>
+      <div class="gallery">
+        <img src="../images/project.svg" alt="Describe this image" width="800" height="600">
+        <img src="../images/project.svg" alt="Describe this image" width="800" height="600">
+        <img src="../images/project.svg" alt="Describe this image" width="800" height="600">
+      </div>
+    </section>
+
+    <div class="container back-link">
+      <a class="button" href="../projects.html">Back to all projects</a>
+    </div>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <h2>Please feel free to reach out!</h2>
+      <!-- EDIT: replace each link. For the résumé, add resume.pdf to the main folder and link to ../resume.pdf -->
+      <ul>
+        <li><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">Résumé</a></li>
+      </ul>
+      <p>&copy; Your Name</p>
+    </div>
+  </footer>
+</body>
+</html>

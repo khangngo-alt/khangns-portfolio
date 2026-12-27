@@ -1,0 +1,241 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <!-- EDIT: browser tab title and search description -->
+  <title>Your Name | Portfolio</title>
+  <meta name="description" content="Portfolio of Your Name: projects, experience and skills.">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Jost:wght@400;500&amp;family=Playfair+Display:wght@700&amp;display=swap">
+  <link rel="stylesheet" href="css/style.css">
+  <script src="js/main.js" defer></script>
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Header and menu: the same on every page -->
+  <header class="site-header">
+    <div class="container header-inner">
+      <!-- EDIT: your name -->
+      <a class="site-name" href="index.html">Your Name</a>
+      <button class="menu-button" type="button" aria-expanded="false" aria-controls="site-nav" hidden>Menu</button>
+      <nav class="site-nav" id="site-nav" aria-label="Main">
+        <ul>
+          <li><a href="index.html" aria-current="page">Home</a></li>
+          <li><a href="projects.html">Projects</a></li>
+          <li><a href="index.html#education">Education &amp; Experience</a></li>
+          <li><a href="index.html#skills">Skills</a></li>
+          <li><a href="index.html#awards">Awards &amp; Interests</a></li>
+        </ul>
+      </nav>
+    </div>
+  </header>
+
+  <main id="main">
+    <!-- EDIT: your name, tagline and photo -->
+    <section class="hero">
+      <div class="container hero-inner">
+        <div>
+          <h1>Your Name</h1>
+          <p>Your Role | Your Interest | Your Interest</p>
+        </div>
+        <img src="images/profile.svg" alt="Portrait of Your Name" width="800" height="800">
+      </div>
+    </section>
+
+    <!-- EDIT: your best projects. Each card links to a page in the projects folder. -->
+    <section class="section" id="projects">
+      <div class="container">
+        <h2>Projects</h2>
+        <div class="card-grid">
+          <a class="card" href="projects/project-1.html">
+            <img src="images/project.svg" alt="" width="800" height="600">
+            <div class="card-body">
+              <h3>Project Title One</h3>
+              <p>One sentence on what you made and why it mattered.</p>
+            </div>
+          </a>
+          <a class="card" href="projects/project-2.html">
+            <img src="images/project.svg" alt="" width="800" height="600">
+            <div class="card-body">
+              <h3>Project Title Two</h3>
+              <p>One sentence on what you made and why it mattered.</p>
+            </div>
+          </a>
+          <a class="card" href="projects/project-3.html">
+            <img src="images/project.svg" alt="" width="800" height="600">
+            <div class="card-body">
+              <h3>Project Title Three</h3>
+              <p>One sentence on what you made and why it mattered.</p>
+            </div>
+          </a>
+        </div>
+        <a class="button" href="projects.html">View all projects</a>
+      </div>
+    </section>
+
+    <!-- EDIT: about you -->
+    <section class="section section-tint" id="about">
+      <div class="container">
+        <h2>About</h2>
+        <p>Introduce yourself here. Say what you do, what you are studying or working on, and what kind of problems you enjoy.</p>
+        <p>Use a second paragraph for how you got started, or what you like to do outside of work.</p>
+        <p>Finish with what you are looking for next, such as an internship, a role or people to collaborate with.</p>
+      </div>
+    </section>
+
+    <!-- EDIT: education. Copy an <article> block to add another. -->
+    <section class="section" id="education">
+      <div class="container">
+        <h2>Education</h2>
+        <article class="entry">
+          <img class="entry-logo" src="images/logo.svg" alt="" width="200" height="200">
+          <div>
+            <p class="date">Month Year – Month Year</p>
+            <h3>School or University</h3>
+            <p class="subtitle">Degree, Major</p>
+            <ul>
+              <li>Relevant coursework: Course, Course, Course</li>
+              <li>Clubs or teams you were part of</li>
+              <li>Honors or scholarships</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry">
+          <img class="entry-logo" src="images/logo.svg" alt="" width="200" height="200">
+          <div>
+            <p class="date">Month Year – Month Year</p>
+            <h3>Previous School</h3>
+            <p class="subtitle">Diploma or certificate</p>
+            <ul>
+              <li>Relevant coursework or activities</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDIT: experience. Copy an <article> block to add another. -->
+    <section class="section section-tint" id="experience">
+      <div class="container">
+        <h2>Experience</h2>
+        <article class="entry">
+          <img class="entry-logo" src="images/logo.svg" alt="" width="200" height="200">
+          <div>
+            <p class="date">Month Year – Present</p>
+            <h3>Company Name One</h3>
+            <p class="subtitle">Your Role, City</p>
+            <ul>
+              <li>What you were responsible for</li>
+              <li>Something you built, improved or solved</li>
+              <li>A result, with a number if you have one</li>
+            </ul>
+          </div>
+        </article>
+        <article class="entry">
+          <img class="entry-logo" src="images/logo.svg" alt="" width="200" height="200">
+          <div>
+            <p class="date">Month Year – Month Year</p>
+            <h3>Company Name Two</h3>
+            <p class="subtitle">Your Role, City</p>
+            <ul>
+              <li>What you were responsible for</li>
+              <li>Something you built, improved or solved</li>
+              <li>A result, with a number if you have one</li>
+            </ul>
+          </div>
+        </article>
+      </div>
+    </section>
+
+    <!-- EDIT: skills. Levels are plain text, so use any wording you like. -->
+    <section class="section" id="skills">
+      <div class="container">
+        <h2>Skills</h2>
+        <div class="skill-grid">
+          <div>
+            <h3>Skill Category One</h3>
+            <ul>
+              <li>Skill name <span class="level">Expert</span></li>
+              <li>Skill name <span class="level">Proficient</span></li>
+              <li>Skill name <span class="level">Introduced</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Skill Category Two</h3>
+            <ul>
+              <li>Skill name <span class="level">Expert</span></li>
+              <li>Skill name <span class="level">Proficient</span></li>
+              <li>Skill name <span class="level">Introduced</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Skill Category Three</h3>
+            <ul>
+              <li>Skill name <span class="level">Expert</span></li>
+              <li>Skill name <span class="level">Proficient</span></li>
+              <li>Skill name <span class="level">Introduced</span></li>
+            </ul>
+          </div>
+          <div>
+            <h3>Skill Category Four</h3>
+            <ul>
+              <li>Skill name <span class="level">Expert</span></li>
+              <li>Skill name <span class="level">Proficient</span></li>
+              <li>Skill name <span class="level">Introduced</span></li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- EDIT: awards and interests -->
+    <section class="section section-tint" id="awards">
+      <div class="container two-column">
+        <div>
+          <h2>Awards</h2>
+          <div class="award">
+            <h3>Award Name</h3>
+            <ul>
+              <li>Who gave it, and when</li>
+              <li>What it was for</li>
+            </ul>
+          </div>
+          <div class="award">
+            <h3>Another Award</h3>
+            <ul>
+              <li>Who gave it, and when</li>
+            </ul>
+          </div>
+        </div>
+        <div>
+          <h2>Interests</h2>
+          <ul>
+            <li>An interest or hobby</li>
+            <li>A sport or activity</li>
+            <li>Something you are learning</li>
+            <li>Something people are surprised by</li>
+          </ul>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <!-- Footer: the same on every page -->
+  <footer class="site-footer" id="contact">
+    <div class="container">
+      <h2>Please feel free to reach out!</h2>
+      <!-- EDIT: replace each link. For the résumé, add resume.pdf to the main folder and link to resume.pdf -->
+      <ul>
+        <li><a href="mailto:you@example.com">you@example.com</a></li>
+        <li><a href="#">LinkedIn</a></li>
+        <li><a href="#">GitHub</a></li>
+        <li><a href="#">Résumé</a></li>
+      </ul>
+      <p>&copy; Your Name</p>
+    </div>
+  </footer>
+</body>
+</html>

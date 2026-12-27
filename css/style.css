@@ -1,0 +1,156 @@
+/* ==========================================================================
+   EDIT: change the colours and fonts here and the whole site follows.
+   If you change a font, also update the Google Fonts <link> in each page.
+   ========================================================================== */
+:root {
+  --navy: #213357;       /* headings, hero, footer, buttons */
+  --slate: #596681;      /* dates, captions, small text */
+  --blue-grey: #8893ab;  /* decorative lines only: too light for text */
+  --pale: #cad4e8;       /* borders, text on navy */
+  --tint: #f3f6fb;       /* alternate section background */
+  --white: #ffffff;
+  --text: #2e3133;
+
+  --font-heading: "Playfair Display", Georgia, serif;
+  --font-body: "Jost", "Futura", "Century Gothic", sans-serif;
+
+  --page-width: 68rem;
+  --text-width: 42rem;
+}
+
+/* ---------- Base ---------- */
+*, *::before, *::after { box-sizing: border-box; }
+html { scroll-behavior: smooth; scroll-padding-top: 5rem; }
+body {
+  margin: 0;
+  background: var(--white);
+  color: var(--text);
+  font-family: var(--font-body);
+  font-size: 1.125rem;
+  line-height: 1.6;
+}
+img { display: block; max-width: 100%; height: auto; }
+h1, h2, h3 {
+  margin: 0;
+  color: var(--navy);
+  font-family: var(--font-heading);
+  line-height: 1.2;
+  text-wrap: balance;
+  overflow-wrap: break-word;
+}
+h1 { font-size: clamp(2.5rem, 6vw, 4rem); }
+h2 { font-size: clamp(1.875rem, 4vw, 2.5rem); margin-bottom: 2rem; }
+h3 { font-size: 1.375rem; }
+p { margin: 0 0 1rem; max-width: var(--text-width); }
+ul { margin: 0; padding-left: 1.25rem; max-width: var(--text-width); }
+li { margin-bottom: 0.35rem; }
+a { color: var(--navy); text-underline-offset: 0.2em; }
+a:hover { text-decoration-thickness: 2px; }
+:focus-visible { outline: 3px solid var(--blue-grey); outline-offset: 3px; }
+
+.container { width: min(100% - 2.5rem, var(--page-width)); margin-inline: auto; }
+.section { padding: 4.5rem 0; }
+.section-tint { background: var(--tint); }
+.skip-link { position: absolute; left: -999px; z-index: 20; padding: 0.75rem 1rem; background: var(--white); }
+.skip-link:focus { left: 0.5rem; top: 0.5rem; }
+
+.button {
+  display: inline-block;
+  padding: 0.6rem 1.4rem;
+  border: 1px solid var(--navy);
+  background: var(--navy);
+  color: var(--white);
+  text-decoration: none;
+}
+.button:hover { background: var(--white); color: var(--navy); }
+
+/* ---------- Header and menu ---------- */
+.site-header { position: sticky; top: 0; z-index: 10; background: var(--white); border-bottom: 1px solid var(--pale); }
+.header-inner { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0 1.5rem; min-height: 4rem; }
+.site-name { font-family: var(--font-heading); font-size: 1.375rem; font-weight: 700; text-decoration: none; }
+.site-nav ul { display: flex; flex-wrap: wrap; gap: 0 1.5rem; margin: 0; padding: 0; max-width: none; list-style: none; }
+.site-nav li { margin: 0; }
+.site-nav a { display: block; padding: 0.5rem 0; border-bottom: 2px solid transparent; font-size: 1.0625rem; text-decoration: none; }
+.site-nav a:hover, .site-nav a[aria-current] { border-color: var(--navy); }
+.menu-button { margin-block: 0.6rem; padding: 0.4rem 1rem; border: 1px solid var(--navy); background: none; color: var(--navy); font: inherit; cursor: pointer; }
+
+/* ---------- Home: hero ---------- */
+.hero { background: var(--navy); color: var(--white); }
+.hero-inner { display: grid; grid-template-columns: 1fr minmax(0, 24rem); align-items: center; gap: 3rem; padding: 4.5rem 0; }
+.hero h1 { color: var(--white); font-size: clamp(3rem, 8vw, 5.5rem); line-height: 1.05; }
+.hero p { margin: 1.5rem 0 0; color: var(--pale); font-size: 1.375rem; }
+.hero img { width: 100%; aspect-ratio: 1; object-fit: cover; }
+
+/* ---------- Home: project cards ---------- */
+.card-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 17rem), 1fr)); gap: 2rem; margin-bottom: 2.5rem; }
+.card { display: flex; flex-direction: column; border: 1px solid var(--pale); background: var(--white); color: var(--text); text-decoration: none; }
+.card:hover { border-color: var(--navy); }
+.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; text-underline-offset: 0.2em; }
+.card img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.card-body { padding: 1.25rem; }
+.card p { margin: 0.5rem 0 0; }
+
+/* ---------- Home: education and experience ---------- */
+.entry { display: grid; grid-template-columns: 4rem 1fr; gap: 1.5rem; padding: 2rem 0; border-top: 1px solid var(--pale); }
+.entry:last-child { padding-bottom: 0; }
+.entry-logo { width: 4rem; height: 4rem; object-fit: contain; }
+.entry .date { margin: 0; color: var(--slate); }
+.entry .subtitle { margin: 0.25rem 0 0.75rem; }
+
+/* ---------- Home: skills, awards, interests ---------- */
+.skill-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 22rem), 1fr)); gap: 2.5rem 3rem; }
+.skill-grid ul { margin-top: 0.75rem; padding: 0; list-style: none; }
+.skill-grid li { display: flex; justify-content: space-between; gap: 1rem; margin: 0; padding: 0.5rem 0; border-top: 1px solid var(--pale); }
+.level { color: var(--slate); }
+.two-column { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; }
+.award { margin-bottom: 1.75rem; }
+.award ul { margin-top: 0.5rem; }
+
+/* ---------- Projects page and project detail pages ---------- */
+.banner { width: 100%; height: clamp(12rem, 32vw, 24rem); object-fit: cover; }
+.page-intro { padding: 3.5rem 0 1rem; }
+.page-intro h1 { margin-bottom: 1rem; }
+.role { color: var(--slate); }
+.project-row { display: grid; grid-template-columns: minmax(0, 2fr) minmax(0, 3fr); align-items: center; gap: 2.5rem; padding: 2.5rem 0; border-top: 1px solid var(--pale); }
+.project-row img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.project-row h2 { margin-bottom: 0.25rem; font-size: 1.75rem; }
+.facts { display: grid; grid-template-columns: repeat(auto-fit, minmax(12rem, 1fr)); gap: 1.5rem; margin: 2rem 0 0; padding: 1.5rem 0; border-block: 1px solid var(--pale); }
+.facts dt { color: var(--slate); }
+.facts dd { margin: 0; }
+.detail { padding: 2.5rem 0; }
+.detail h2 { margin-bottom: 1rem; font-size: 1.875rem; }
+figure { margin: 2rem 0 0; }
+figure img { width: 100%; }
+figcaption { margin-top: 0.5rem; color: var(--slate); font-size: 1rem; }
+.figure-pair, .gallery { display: grid; gap: 1.5rem; }
+.figure-pair { grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); }
+.gallery { grid-template-columns: repeat(auto-fit, minmax(min(100%, 14rem), 1fr)); }
+.gallery img { width: 100%; aspect-ratio: 4 / 3; object-fit: cover; }
+.back-link { padding: 1rem 0 4.5rem; }
+
+/* ---------- Footer ---------- */
+.site-footer { padding: 3.5rem 0; background: var(--navy); color: var(--pale); }
+.site-footer h2 { margin-bottom: 1rem; color: var(--white); }
+.site-footer ul { display: flex; flex-wrap: wrap; gap: 0.5rem 2rem; max-width: none; margin-bottom: 2rem; padding: 0; list-style: none; }
+.site-footer li { margin: 0; }
+.site-footer a { color: var(--white); }
+.site-footer p { margin: 0; }
+
+/* ---------- Tablets and phones ---------- */
+@media (max-width: 60rem) {
+  /* The menu only collapses when JavaScript is running to open it again. */
+  .js .site-nav { display: none; flex-basis: 100%; padding-bottom: 1rem; }
+  .js .site-nav.is-open { display: block; }
+  .js .site-nav ul { flex-direction: column; }
+  .js .site-nav a { padding: 0.6rem 0; }
+  .js .site-nav a[aria-current] { font-weight: 500; border-color: transparent; }
+}
+@media (max-width: 44rem) {
+  .section { padding: 3.5rem 0; }
+  .hero-inner { grid-template-columns: 1fr; gap: 2rem; padding: 3rem 0; }
+  .hero img { order: -1; max-width: 16rem; }
+  .entry { grid-template-columns: 3rem 1fr; gap: 1rem; }
+  .entry-logo { width: 3rem; height: 3rem; }
+  .project-row { grid-template-columns: 1fr; gap: 1.5rem; }
+}
+@media (prefers-reduced-motion: reduce) { html { scroll-behavior: auto; } }
