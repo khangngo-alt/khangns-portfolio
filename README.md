@@ -24,6 +24,7 @@ Search the project for `EDIT:` to find each editable part.
 | The list of vibe-coded projects | `vibe-coded.html` |
 | One project's page | Its file in `projects/`, `content-creation/` or `vibe-coded/` |
 | Colours and fonts | The top of `css/style.css` |
+| The interactive template (Beta in the menu) | `beta.html`; its colours and font are at the top of `css/beta.css` |
 
 The header and footer are repeated in every page, so use your editor's find and replace across the whole folder for these:
 
