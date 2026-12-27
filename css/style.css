@@ -113,6 +113,8 @@ a:hover { text-decoration-thickness: 2px; }
 .two-column { display: grid; grid-template-columns: repeat(auto-fit, minmax(min(100%, 20rem), 1fr)); gap: 3rem; }
 .award { margin-bottom: 1.75rem; }
 .award ul { margin-top: 0.5rem; }
+.interests { columns: 2; column-gap: 2.5rem; }
+.interests li { break-inside: avoid; }
 
 /* ---------- Projects page and project detail pages ---------- */
 .banner { width: 100%; height: clamp(12rem, 32vw, 24rem); object-fit: cover; }
