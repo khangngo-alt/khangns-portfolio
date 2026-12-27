@@ -134,8 +134,6 @@ h1 { color: var(--navy); font-size: 1.375rem; font-weight: 600; line-height: 1.4
 .cal-title { fill: #fff; font-size: 12px; font-weight: 600; }
 .cal-week { fill: var(--quiet); font-size: 9px; font-weight: 600; }
 .cal-days { fill: var(--text); font-size: 9.5px; }
-.masthead text { fill: #d3222f; stroke: #14141c; stroke-width: 6px; paint-order: stroke; stroke-linejoin: round; font: 900 44px Impact, "Arial Black", var(--font); }
-.issue { fill: #14141c; font-size: 10px; font-weight: 700; }
 .clock-text { fill: var(--quiet); font-size: 13px; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding-top: 0.75rem; transition: opacity 0.25s; }
 .legend a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; padding: 0.2rem 0.9rem 0.2rem 0.35rem; border: 1px solid var(--line); border-radius: 2rem; background: #fff; font-size: 0.8125rem; font-weight: 500; line-height: 1.25; text-decoration: none; }
