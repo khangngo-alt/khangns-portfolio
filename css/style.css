@@ -140,6 +140,8 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 .banner { width: 100%; height: clamp(12rem, 32vw, 24rem); object-fit: cover; }
 /* A photo banner shows the whole picture instead of a thin strip */
 .banner-photo { height: auto; max-height: 38rem; object-position: center bottom; }
+/* Trims top and bottom equally, so the signature stays in the middle */
+.banner-signature { max-height: max(38rem, 38vw); object-position: center; }
 /* Keeps the museum title and frames whole on wide screens, with matching dark sides */
 .banner-museum { max-height: 42rem; object-fit: contain; background: #201913; }
 .page-intro { padding: 3.5rem 0 1rem; }
