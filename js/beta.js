@@ -183,8 +183,8 @@ let openPage = null;
 let opener = null;
 let returningFocus = false;
 let motions = [];
-const ZOOM_IN = 1100; // milliseconds
-const ZOOM_OUT = 900;
+const ZOOM_IN = 1400; // milliseconds
+const ZOOM_OUT = 1100;
 
 function deskInView() {
   const box = stage.getBoundingClientRect();
@@ -233,8 +233,12 @@ async function sync(withZoom = true) {
       const end = zoomInto(next.id);
       stage.classList.add("is-zooming");
       animate(desk, [{ transform: "none" }, { transform: end }], { duration: ZOOM_IN, easing: "cubic-bezier(.65,0,.25,1)" });
-      // The page stays hidden until the object nearly fills the screen, then grows out of it.
-      animate(next, [{ opacity: 0, transform: "scale(.9)" }, { opacity: 1, transform: "none" }], { duration: ZOOM_IN * 0.4, delay: ZOOM_IN * 0.65, easing: "ease-out" });
+      // First the object melts into the page's background, then the content fades in on top.
+      // Keeping the two apart avoids a muddle of drawing and photos halfway through.
+      animate(next, [{ opacity: 0 }, { opacity: 1 }], { duration: ZOOM_IN * 0.4, delay: ZOOM_IN * 0.35, easing: "ease-in-out" });
+      const arrive = { duration: ZOOM_IN * 0.4, delay: ZOOM_IN * 0.65 };
+      for (const part of next.children) animate(part, [{ opacity: 0 }, { opacity: 1 }], { ...arrive, easing: "ease-in-out" });
+      animate(next.lastElementChild, [{ transform: "scale(.94)" }, { transform: "none" }], { ...arrive, easing: "ease-out" });
     }
     next.focus({ preventScroll: true });
     return;
@@ -249,7 +253,8 @@ async function sync(withZoom = true) {
   if (zoom) {
     const start = zoomInto(previous.id);
     stage.classList.add("is-zooming");
-    animate(previous, [{ opacity: 1, transform: "none" }, { opacity: 0, transform: "scale(.9)" }], { duration: ZOOM_OUT * 0.4, easing: "ease-in" });
+    for (const part of previous.children) animate(part, [{ opacity: 1 }, { opacity: 0 }], { duration: ZOOM_OUT * 0.25, easing: "ease-in-out" });
+    animate(previous, [{ opacity: 1 }, { opacity: 0 }], { duration: ZOOM_OUT * 0.4, delay: ZOOM_OUT * 0.15, easing: "ease-in-out" });
     await animate(desk, [{ transform: start }, { transform: "none" }], { duration: ZOOM_OUT, easing: "cubic-bezier(.5,0,.2,1)" });
     if (openPage) return; // another page was opened meanwhile
   }
