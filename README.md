@@ -25,7 +25,6 @@ Search the project for `EDIT:` to find each editable part.
 
 The header and footer are repeated in all five pages, so use your editor's find and replace across the whole folder for these:
 
-- `Your Name`
 - `you@example.com` (it appears twice in each footer)
 - `<a href="#">LinkedIn</a>`: replace `#` with your profile address
 - `<a href="#">GitHub</a>`: replace `#` with your profile address
