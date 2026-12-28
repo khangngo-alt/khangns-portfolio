@@ -133,6 +133,14 @@ strong { font-weight: 700; }
 .cal-title { fill: #fff; font-size: 12px; font-weight: 600; }
 .cal-week { fill: var(--quiet); font-size: 9px; font-weight: 600; }
 .cal-days { fill: var(--text); font-size: 9.5px; }
+.sea-title { fill: #fff; font-size: 15px; font-weight: 700; }
+.sea-tag { fill: #1f2c52; font-size: 8px; font-weight: 700; }
+.swim { animation: swim 5s ease-in-out infinite alternate; }
+.swim-2 { animation-duration: 7s; animation-delay: -3s; }
+.swim-3 { animation-duration: 6s; animation-delay: -5s; }
+@keyframes swim { from { transform: translate(-8px, 2px); } to { transform: translate(8px, -3px); } }
+.coloured { isolation: isolate; }
+.coloured image { mix-blend-mode: multiply; }
 .clock-text { fill: var(--quiet); font-size: 13px; }
 .legend { display: flex; flex-wrap: wrap; justify-content: center; gap: 0.5rem; padding-top: 0.75rem; transition: opacity 0.25s; }
 .legend a { display: flex; align-items: center; gap: 0.5rem; min-height: 2.25rem; padding: 0.2rem 0.9rem 0.2rem 0.35rem; border: 1px solid var(--line); border-radius: 2rem; background: #fff; font-size: 0.8125rem; font-weight: 500; line-height: 1.25; text-decoration: none; }
@@ -144,8 +152,8 @@ strong { font-weight: 700; }
 .peek { position: absolute; top: 0; left: 0; z-index: 2; width: 12.5rem; padding: 0.75rem 0.9rem; border-radius: 0.5rem; background: #fff; box-shadow: 0 10px 30px rgb(31 44 82 / 0.25); opacity: 0; visibility: hidden; pointer-events: none; transition: opacity 0.15s, visibility 0.15s; }
 .peek.is-on { opacity: 1; visibility: visible; }
 .peek-photos { display: flex; gap: 0.3rem; margin-top: -1.6rem; margin-bottom: 0.6rem; }
-.peek-photos i { flex: 1; aspect-ratio: 4 / 3; border: 2px solid #fff; background: #a9bde0; }
-.peek-photos i:nth-child(2) { background: var(--steel); transform: translateY(-0.4rem); }
+.peek-photos i { flex: 1; aspect-ratio: 4 / 3; border: 2px solid #fff; background: #a9bde0 center / cover; }
+.peek-photos i:nth-child(2) { background-color: var(--steel); transform: translateY(-0.4rem); }
 .peek b, .peek span { display: block; line-height: 1.35; }
 .peek b { color: var(--navy); font-weight: 600; }
 .peek span { color: var(--quiet); font-size: 0.8125rem; }

@@ -166,7 +166,13 @@
           <p>Pick something up to see what’s inside.</p>
         </div>
         <svg class="desk" viewBox="0 0 1200 710" role="group" aria-label="Illustration of a desk. Each object opens a page.">
-          <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dd93" stop-opacity=".75"/><stop offset="1" stop-color="#f6e7bb" stop-opacity=".12"/></linearGradient></defs>
+          <defs><linearGradient id="cone" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#f6dd93" stop-opacity=".75"/><stop offset="1" stop-color="#f6e7bb" stop-opacity=".12"/></linearGradient>
+            <linearGradient id="sea" x1="0" y1="0" x2="0" y2="1"><stop offset="0" stop-color="#8fd6dc"/><stop offset="1" stop-color="#2f78b7"/></linearGradient>
+            <!-- Sea animals, coloured by the color of whatever uses them -->
+            <g id="d-fish"><path d="M-14 0l-13-10c-3 6-3 14 0 20z" fill="currentColor"/><path d="M-8-9C-2-17 8-16 11-8zM-6 9c4 7 11 7 14 1z" fill="currentColor"/><ellipse rx="19" ry="11.500" fill="currentColor"/><path d="M6-10c-5 6-5 14 0 20" fill="none" stroke="#fff" stroke-width="2.500" opacity=".75"/><circle cx="12" cy="-2.500" r="2" fill="#18213d"/></g>
+            <g id="d-whale"><path d="M-17 0c-6-2-10-8-10-14 5 0 8 2 10 5 2-4 5-6 9-6 0 7-3 12-7 14z" fill="currentColor"/><path d="M-19-3C-10 0-6-12 7-12c11 0 16 7 16 13 0 8-8 12-18 12C-8 13-17 8-19-3z" fill="currentColor"/><path d="M4 13c10 0 18-4 19-11-9 6-20 6-30 8 3 2 7 3 11 3z" fill="#fff" opacity=".55"/><circle cx="14" cy="-1" r="2" fill="#18213d"/></g>
+            <g id="d-turtle"><g fill="currentColor"><ellipse cx="21" cy="1" rx="7.500" ry="6"/><path d="M8 6c4 6 3 11-2 14-4-4-6-9-5-14zM-13 5c-2 6-7 9-12 9 0-5 3-9 7-11z"/></g><path d="M-18 7c0-13 8-19 17-19s16 7 16 19z" fill="currentColor"/><path d="M-18 7c0-13 8-19 17-19s16 7 16 19z" fill="#18213d" opacity=".22"/><path d="M-7-10l4 8-4 9M7-9l-4 7 4 9M-3-2h0" fill="none" stroke="#fff" stroke-width="1.500" opacity=".6"/><circle cx="23" cy="0" r="1.600" fill="#18213d"/></g>
+          </defs>
           <!-- lamp light -->
           <g class="build" data-at="0.86" data-x="0" data-y="0">
             <path class="cone" d="M738 122h44l92 348H646z" fill="url(#cone)"/>
@@ -194,21 +200,61 @@
           </g>
           <!-- computer -->
           <g class="build" data-at="0.22" data-x="0" data-y="-240">
-            <a class="obj" href="#computer" data-open="computer" data-label="Engineering projects" data-count="1 project" aria-label="Engineering projects (computer)">
+            <a class="obj" href="#computer" data-open="computer" data-label="Engineering projects" data-count="Sketch-A-Quarium" data-photos="images/sketch-a-quarium-controller.jpg images/sketch-a-quarium.jpg images/sketch-a-quarium-coloring-sheet.png" aria-label="Engineering projects (computer)">
               <g class="lift">
                 <rect x="500" y="360" width="30" height="96" fill="#5b78ad"/><rect x="500" y="360" width="30" height="16" fill="#46608f"/>
                 <rect x="445" y="455" width="140" height="8" rx="4" fill="#1f2c52"/><rect x="420" y="463" width="190" height="7" rx="2" fill="#8ea3cb"/>
                 <rect x="348" y="146" width="334" height="216" rx="7" fill="#1f2c52"/>
-                <g data-focus><rect x="358" y="156" width="314" height="190" fill="#dbe4f4"/>
-                  <path d="M358 186h314M358 216h314M358 246h314M358 276h314M358 306h314M398 156v190M438 156v190M478 156v190M518 156v190M558 156v190M598 156v190M638 156v190" stroke="#c7d4ea" fill="none"/>
-                  <rect x="380" y="176" width="150" height="104" rx="3" fill="#fff"/><path d="M380 179a3 3 0 0 1 3-3h144a3 3 0 0 1 3 3v9H380z" fill="#5b78ad"/>
-                  <g fill="none" stroke="#1f2c52" stroke-width="2.5" stroke-linejoin="round"><path d="M455 203l28 15v30l-28 15-28-15v-30z"/><path d="M427 218l28 15 28-15M455 233v30"/></g>
-                  <rect x="512" y="216" width="140" height="92" rx="3" fill="#fff" stroke="#c7d4ea"/><path d="M512 219a3 3 0 0 1 3-3h134a3 3 0 0 1 3 3v9H512z" fill="#6e1a2b"/>
-                  <g fill="none" stroke="#6e1a2b" stroke-width="2.5"><path d="M526 268h22l6-14 10 28 10-28 6 14h20"/><circle cx="606" cy="268" r="6"/><path d="M612 268h26"/></g>
-                  <rect x="455" y="322" width="120" height="16" rx="5" fill="#fff" opacity=".85"/><g><rect x="465" y="325" width="10" height="10" rx="2" fill="#5b78ad"/><rect x="485" y="325" width="10" height="10" rx="2" fill="#6e1a2b"/><rect x="505" y="325" width="10" height="10" rx="2" fill="#1f2c52"/></g>
+                <g data-focus><!-- Fish Heaven, the Sketch-A-Quarium leaderboard -->
+                  <rect x="358" y="156" width="314" height="190" fill="url(#sea)"/>
+                  <path d="M400 156h26l-39 174h-29v-20zM470 156h22l-27 174h-54zM560 156h30l45 174h-51z" fill="#fff" opacity=".12"/>
+                  <path d="M358 318c50-14 90 4 150-4s110-12 164 2v30H358z" fill="#f0d79c"/><path d="M358 332c70-10 130 6 314-4v18H358z" fill="#e3c27c"/>
+                  <g fill="none" stroke-linecap="round"><path d="M372 326c-10-22 12-34 0-60M384 326c10-18-8-28 2-46M656 326c-10-24 12-36 0-62" stroke="#5fae8b" stroke-width="5"/><path d="M402 328v-26M402 316l-11-10M402 312l11-12M640 328v-24M640 316l-10-9M640 312l10-11" stroke="#e5705f" stroke-width="6"/><path d="M424 330v-12M424 325l-7-6M424 325l7-6M618 330v-12M618 325l-7-6M618 325l7-6" stroke="#eeb03f" stroke-width="4"/></g>
+                  <text class="sea-title" x="370" y="179">Fish Heaven</text>
+                  <g transform="translate(440 250) scale(1)" color="#f08a3c"><use href="#d-fish" class="swim swim-1"/></g>
+                  <g transform="translate(508 284) scale(0.8)" color="#f3c83f"><use href="#d-fish" class="swim swim-2"/></g>
+                  <g transform="translate(600 208) scale(0.9)" color="#ef7fa6"><use href="#d-fish" class="swim swim-3"/></g>
+                  <g transform="translate(560 250) scale(1)" color="#8fd3e8"><use href="#d-whale" class="swim swim-2"/></g>
+                  <g transform="translate(622 276) scale(0.75)" color="#e5604f"><use href="#d-fish" class="swim swim-1"/></g>
+                  <g transform="translate(530 188) scale(0.95)" color="#7cc58f"><use href="#d-turtle" class="swim swim-3"/></g>
+                  <rect x="396" y="215" width="92" height="14" rx="7" fill="#f6d268"/><text class="sea-tag" x="442" y="225" text-anchor="middle">#1 khang 32,500 pts</text>
                 </g>
               </g>
               <g class="marker" transform="translate(360 148)"><circle r="19" class="ring"/><circle r="12" fill="#6e1a2b"/><text y="4.5" text-anchor="middle">1</text></g>
+            </a>
+          </g>
+          <!-- Sketch-A-Quarium on the desk and wall. These open the computer too. -->
+          <g class="build" data-at="0.34" data-x="0" data-y="-240">
+            <a class="obj" href="#computer" data-open="computer" aria-label="The LEGO controller from Sketch-A-Quarium">
+              <g class="lift">
+                <rect x="340" y="458" width="152" height="12" rx="2.500" fill="#f2c32e"/><g fill="#b98a12"><circle cx="348.0" cy="464" r="2.6"/><circle cx="359.3" cy="464" r="2.6"/><circle cx="370.6" cy="464" r="2.6"/><circle cx="381.9" cy="464" r="2.6"/><circle cx="393.2" cy="464" r="2.6"/><circle cx="404.5" cy="464" r="2.6"/><circle cx="415.8" cy="464" r="2.6"/><circle cx="427.1" cy="464" r="2.6"/><circle cx="438.4" cy="464" r="2.6"/><circle cx="449.7" cy="464" r="2.6"/><circle cx="461.0" cy="464" r="2.6"/><circle cx="472.3" cy="464" r="2.6"/><circle cx="483.6" cy="464" r="2.6"/></g>
+                <rect x="352" y="451" width="82" height="7" fill="#7fb4d6"/><rect x="350" y="424" width="84" height="28" rx="2" fill="#f5cb3a"/><path d="M350 426v-10a5 5 0 0 1 5-5h74a5 5 0 0 1 5 5v10z" fill="#fff" stroke="#c9d0de"/>
+                <g fill="#3a4668"><rect x="361" y="420" width="13" height="8" rx="1"/><rect x="381" y="420" width="13" height="8" rx="1"/><rect x="401" y="420" width="13" height="8" rx="1"/></g><g fill="#b98a12"><circle cx="357" cy="437" r="2.600"/><circle cx="357" cy="446" r="2.600"/><circle cx="426" cy="437" r="2.600"/></g>
+                <rect x="434" y="424" width="32" height="34" rx="2" fill="#4a9dbf"/><rect x="434" y="388" width="32" height="38" rx="3" fill="#fff" stroke="#c9d0de"/><g fill="none" stroke="#a7b0c2" stroke-width="2"><circle cx="441" cy="396" r="3"/><circle cx="441" cy="408" r="3"/><circle cx="441" cy="419" r="3"/></g>
+                <rect x="412" y="443" width="42" height="9" rx="4.500" fill="#b0245f"/><g fill="#7a1440"><circle cx="418" cy="447.500" r="2.400"/><circle cx="433" cy="447.500" r="2.400"/><circle cx="448" cy="447.500" r="2.400"/></g>
+                <ellipse cx="472" cy="413" rx="21" ry="36" fill="#3fa9c6"/><ellipse cx="477" cy="413" rx="19" ry="35" fill="#66c8de"/><ellipse cx="480" cy="413" rx="13" ry="27" fill="#232b40"/><g fill="#3b6fd4"><ellipse cx="480" cy="400" rx="2.500" ry="3.500"/><ellipse cx="480" cy="426" rx="2.500" ry="3.500"/><ellipse cx="473" cy="413" rx="2" ry="3.500"/><ellipse cx="487" cy="413" rx="2" ry="3.500"/></g><rect x="478" y="409.500" width="13" height="7" rx="3" fill="#d9dde6"/>
+              </g>
+            </a>
+          </g>
+          <!-- 3D printed sea animals, the prizes -->
+          <g class="build" data-at="0.47" data-x="0" data-y="-240">
+            <a class="obj" href="#computer" data-open="computer" aria-label="3D printed sea animals from Sketch-A-Quarium">
+              <g class="lift">
+                <g transform="translate(537 453) scale(.85)" color="#4fae8a"><use href="#d-turtle"/></g>
+                <g transform="translate(590 457)" color="#ef8354"><use href="#d-whale"/></g>
+              </g>
+            </a>
+          </g>
+          <!-- coloring sheets and team photo, taped to the wall -->
+          <g class="build" data-at="0.63" data-x="0" data-y="-200">
+            <a class="obj" href="#computer" data-open="computer" aria-label="Fish coloring sheets and a team photo from Sketch-A-Quarium">
+              <g class="lift">
+                <g transform="translate(382 44) rotate(-3 50 40)"><rect width="100" height="80" fill="#fff" stroke="#c9d0de"/><image href="images/sketch-a-quarium-coloring-sheet.png" x="4" y="5" width="92" height="69"/><path d="M36-6h28v11H36z" fill="#f3d98d" opacity=".85"/></g>
+                <g transform="translate(498 40) rotate(2.500 50 40)" class="coloured"><rect width="100" height="80" fill="#fff" stroke="#c9d0de"/>
+                  <g transform="translate(4 5) scale(.15333)"><path d="M140 225C190 130 270 105 360 108c100 5 150 60 185 118 30 10 25 50-15 52-50 55-110 75-180 72-100-5-170-50-210-125z" fill="#ffa24d"/><path d="M160 165c-25-60 20-85 130-98 90-8 140 5 165 65-110-50-210-30-295 33zM155 285c-10 60 40 95 120 92 40 0 70-5 90-28-90 0-150-20-210-64z" fill="#6cc4e8"/><path d="M40 150c40-20 70 15 110 42l-8 65c-40 30-60 60-95 48-20-20 20-60 12-85-10-20-30-45-19-70z" fill="#f47c9c"/></g>
+                  <image href="images/sketch-a-quarium-coloring-sheet.png" x="4" y="5" width="92" height="69"/><path d="M36-6h28v11H36z" fill="#a9bde0" opacity=".85"/></g>
+                <g transform="translate(614 42) rotate(-2 50 45)"><rect width="104" height="88" fill="#fff" stroke="#c9d0de"/><image href="images/sketch-a-quarium-team.jpg" x="6" y="6" width="92" height="69"/><path d="M38-6h28v11H38z" fill="#f0a7b2" opacity=".85"/></g>
+              </g>
             </a>
           </g>
           <!-- books -->

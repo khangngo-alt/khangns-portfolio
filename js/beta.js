@@ -152,6 +152,8 @@ function showPeek(id) {
   object.classList.add("is-hot");
   $("b", peek).textContent = object.dataset.label;
   $("span", peek).textContent = `${object.dataset.count}, open to see`;
+  const photos = object.dataset.photos?.split(" ") ?? [];
+  $$(".peek-photos i", peek).forEach((photo, i) => (photo.style.backgroundImage = photos[i] ? `url("${photos[i]}")` : ""));
   const box = $(".marker", object).getBoundingClientRect();
   const frame = stage.getBoundingClientRect();
   const x = box.left - frame.left;
