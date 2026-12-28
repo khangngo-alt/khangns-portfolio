@@ -124,7 +124,10 @@ function draw() {
   for (const marker of markers) marker.style.opacity = end;
   legend.style.opacity = end;
   legend.style.pointerEvents = end === 1 ? "" : "none";
-  if (!built) hidePeek();
+  if (!built) {
+    hidePeek();
+    hideFact();
+  }
 }
 let drawing = 0;
 function queueDraw() {
@@ -178,6 +181,44 @@ for (const link of openers) {
   link.addEventListener("blur", hidePeek);
 }
 
+// ---------- Fun facts: a speech bubble above the lilies and the comic ----------
+const bubble = $(".bubble");
+let factOwner = null;
+function hideFact() {
+  factOwner = null;
+  bubble.classList.remove("is-on");
+}
+function toggleFact(owner) {
+  if (factOwner === owner) return hideFact();
+  factOwner = owner;
+  bubble.textContent = `Fun fact: ${owner.dataset.fact}`;
+  const box = owner.getBoundingClientRect();
+  const frame = stage.getBoundingClientRect();
+  const middle = box.left - frame.left + box.width / 2;
+  const left = clamp(middle - bubble.offsetWidth / 2, 8, frame.width - bubble.offsetWidth - 8);
+  bubble.style.left = `${left}px`;
+  const above = box.top - frame.top - bubble.offsetHeight - 12;
+  const below = above < $(".bar").offsetHeight + 4;
+  bubble.classList.toggle("is-below", below);
+  bubble.style.top = `${below ? box.bottom - frame.top + 12 : above}px`;
+  bubble.style.setProperty("--tail", `${middle - left}px`);
+  bubble.classList.add("is-on");
+}
+for (const owner of $$(".fact")) {
+  owner.addEventListener("mousedown", (event) => event.preventDefault()); // no focus ring for mouse and touch
+  owner.addEventListener("click", () => toggleFact(owner));
+  owner.addEventListener("keydown", (event) => {
+    if (event.key !== "Enter" && event.key !== " ") return;
+    event.preventDefault();
+    toggleFact(owner);
+  });
+  owner.addEventListener("blur", hideFact);
+}
+document.addEventListener("pointerdown", (event) => {
+  if (!event.target.closest(".fact")) hideFact();
+});
+window.addEventListener("resize", hideFact);
+
 // ---------- Object pages: the address decides which one is open ----------
 const pages = $$(".page");
 const behind = [$(".bar"), $("main"), $(".skip-link")];
@@ -223,6 +264,7 @@ async function sync(withZoom = true) {
   const zoom = withZoom && !reduced.matches;
   stopMotions();
   hidePeek();
+  hideFact();
   pauseVideos();
   pages.forEach((page) => page.classList.toggle("is-open", page === next || (page === previous && !next)));
   behind.forEach((element) => (element.inert = Boolean(next)));
@@ -286,7 +328,9 @@ $$("[data-close]").forEach((link) => link.addEventListener("click", (event) => {
   closePage();
 }));
 document.addEventListener("keydown", (event) => {
-  if (event.key === "Escape" && openPage) closePage();
+  if (event.key !== "Escape") return;
+  hideFact();
+  if (openPage) closePage();
 });
 window.addEventListener("popstate", () => sync());
 

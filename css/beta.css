@@ -124,9 +124,9 @@ strong { font-weight: 700; }
 .desk-head { width: 100%; max-width: 66rem; margin: 0 auto; transition: opacity 0.25s; }
 .desk-head h2 { font-size: 1.5rem; }
 .desk { flex: 1; min-height: 0; width: 100%; max-width: 82rem; margin: 0 auto; overflow: visible; font-family: var(--font); transform-origin: 0 0; }
-.obj { cursor: pointer; }
+.obj, .fact { cursor: pointer; }
 .lift { transition: transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1); }
-.obj:hover .lift, .obj:focus-visible .lift, .obj.is-hot .lift { transform: translateY(-7px); }
+.obj:hover .lift, .obj:focus-visible .lift, .obj.is-hot .lift, .fact:hover .lift, .fact:focus-visible .lift { transform: translateY(-7px); }
 .marker text { fill: #fff; font-size: 13px; font-weight: 700; }
 .marker .ring { fill: #fff; fill-opacity: 0.85; stroke: var(--line); stroke-width: 2; }
 .obj:hover .ring, .obj:focus-visible .ring, .obj.is-hot .ring { stroke: var(--burgundy); stroke-width: 3; }
@@ -158,6 +158,14 @@ strong { font-weight: 700; }
 .peek b, .peek span { display: block; line-height: 1.35; }
 .peek b { color: var(--navy); font-weight: 600; }
 .peek span { color: var(--quiet); font-size: 0.8125rem; }
+
+/* Speech bubble with a fun fact, shown above the lilies and the comic */
+.bubble { position: absolute; top: 0; left: 0; z-index: 3; width: max-content; max-width: min(17rem, 100% - 1rem); padding: 0.6rem 0.9rem; border: 2px solid var(--navy); border-radius: 1rem; background: #fff; color: var(--navy); font-size: 0.875rem; font-weight: 500; line-height: 1.4; text-align: center; text-wrap: balance; opacity: 0; visibility: hidden; transform: scale(0.8); transform-origin: var(--tail, 50%) 100%; transition: opacity 0.15s, transform 0.25s cubic-bezier(0.3, 1.5, 0.5, 1), visibility 0.15s; }
+.bubble.is-on { opacity: 1; visibility: visible; transform: none; }
+.bubble::after { content: ""; position: absolute; top: calc(100% - 0.4rem); left: var(--tail, 50%); width: 0.75rem; height: 0.75rem; border: solid var(--navy); border-width: 0 2px 2px 0; background: #fff; transform: translateX(-50%) rotate(45deg); }
+/* Under the object instead, when there is no room above it */
+.bubble.is-below { transform-origin: var(--tail, 50%) 0; }
+.bubble.is-below::after { top: -0.45rem; border-width: 2px 0 0 2px; }
 
 /* ---------- Contact ---------- */
 .contact { padding: 7rem 1.5rem; background: var(--navy); color: #d5dfef; text-align: center; }
