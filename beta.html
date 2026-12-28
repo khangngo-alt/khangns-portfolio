@@ -20,7 +20,6 @@
     <symbol id="i-cube" viewBox="0 0 48 48"><path d="M24 7l15 8.500v17L24 41 9 32.500v-17zM9 15.500L24 24l15-8.500M24 24v17"/></symbol>
     <symbol id="i-chip" viewBox="0 0 48 48"><path d="M14 14h20v20H14zM20 14V7M28 14V7M20 41v-7M28 41v-7M14 20H7M14 28H7M41 20h-7M41 28h-7"/></symbol>
     <symbol id="i-gear" viewBox="0 0 48 48"><circle cx="24" cy="24" r="6"/><circle cx="24" cy="24" r="12"/><path d="M24 12V6M24 42v-6M12 24H6M42 24h-6M15.500 15.500l-4-4M36.500 36.500l-4-4M32.500 15.500l4-4M11.500 36.500l4-4"/></symbol>
-    <symbol id="i-pen" viewBox="0 0 48 48"><path d="M10 38l3-11L32 8l8 8-19 19zM27 13l8 8"/></symbol>
     <symbol id="i-layers" viewBox="0 0 48 48"><path d="M24 8l17 9-17 9-17-9zM7 25l17 9 17-9M7 32l17 9 17-9"/></symbol>
     <symbol id="i-film" viewBox="0 0 48 48"><path d="M8 11h32v26H8zM21 18l9 6-9 6z"/></symbol>
     <symbol id="i-lens" viewBox="0 0 48 48"><path d="M7 15h8l3-5h12l3 5h8v23H7z"/><circle cx="24" cy="26" r="7"/></symbol>
@@ -434,14 +433,14 @@
 
   <!-- The page behind each object on the desk -->
   <div class="pages">
-    <!-- EDIT: Desktop with a window for each project -->
+    <!-- EDIT: Desktop with one window per project. Copy an <article class="window"> block to add a project; they line up by themselves. -->
     <section class="page page-computer" id="computer" aria-labelledby="computer-title" tabindex="-1">
       <div class="page-bar">
         <a class="back" href="#desk" data-close>Back to desk</a>
         <h2 id="computer-title">Engineering projects</h2>
       </div>
       <div class="windows">
-        <article class="window" id="window-1">
+        <article class="window">
           <div class="window-bar"><i></i><i></i><i></i><span>Sketch-A-Quarium</span></div>
           <img class="ph" src="images/sketch-a-quarium.jpg" alt="Sketch-A-Quarium" width="1200" height="900" loading="lazy">
           <div class="window-body">
@@ -451,27 +450,6 @@
             <p class="links"><a href="projects/sketch-a-quarium.html">See the full project</a> <a href="https://github.com/micah9ja/Sketch-A-Quarium/tree/main" target="_blank" rel="noopener">Code on GitHub</a></p>
           </div>
         </article>
-        <article class="window" id="window-2">
-          <div class="window-bar"><i></i><i></i><i></i><span>Controller</span></div>
-          <img class="ph" src="images/sketch-a-quarium-controller.jpg" alt="A LEGO controller with a blue wheel on a motor, beside a SPIKE Prime hub" width="1200" height="900" loading="lazy">
-          <div class="window-body">
-            <h3>The controller</h3>
-            <p>I <strong>developed the controllers</strong> with a LEGO SPIKE Prime set, and coded the game with Micah.</p>
-          </div>
-        </article>
-        <article class="window" id="window-3">
-          <div class="window-bar"><i></i><i></i><i></i><span>Fish Heaven</span></div>
-          <img class="ph" src="images/sketch-a-quarium-team.jpg" alt="The four team members in front of Fish Heaven on the projector" width="1200" height="900" loading="lazy">
-          <div class="window-body">
-            <h3>Fish Heaven</h3>
-            <p>The leaderboard where every drawing lives on. Michael, Jack, me and Micah.</p>
-          </div>
-        </article>
-      </div>
-      <div class="dock" role="group" aria-label="Bring a window to the front">
-        <button type="button" data-window="window-2" aria-label="The controller"><svg aria-hidden="true"><use href="#i-gear"/></svg></button>
-        <button type="button" data-window="window-1" aria-label="Sketch-A-Quarium"><svg aria-hidden="true"><use href="#i-pen"/></svg></button>
-        <button type="button" data-window="window-3" aria-label="Fish Heaven"><svg aria-hidden="true"><use href="#i-trophy"/></svg></button>
       </div>
     </section>
 

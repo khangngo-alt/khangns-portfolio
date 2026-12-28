@@ -634,17 +634,6 @@ climb.addEventListener("keydown", (event) => {
 });
 window.addEventListener("resize", placeNote);
 
-// ---------- Computer: bring a window to the front ----------
-const dock = $$("[data-window]");
-function raise(id, scroll) {
-  dock.forEach((button) => button.setAttribute("aria-pressed", String(button.dataset.window === id)));
-  $$(".window").forEach((item) => item.classList.toggle("is-front", item.id === id));
-  if (scroll) document.getElementById(id).scrollIntoView({ block: "nearest" });
-}
-dock.forEach((button) => button.addEventListener("click", () => raise(button.dataset.window, true)));
-$$(".window").forEach((item) => item.addEventListener("click", () => raise(item.id)));
-raise("window-1");
-
 // ---------- The wall clock and calendar show the visitor's own time ----------
 function tick() {
   const now = new Date();
