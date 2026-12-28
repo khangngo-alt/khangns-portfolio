@@ -99,6 +99,9 @@ a.card:hover h3 { text-decoration: underline; text-decoration-thickness: 2px; te
 .card p { margin: 0.5rem 0 0; }
 .card .pinned { margin: 0 0 0.25rem; color: var(--slate); font-size: 1rem; }
 
+/* ---------- Home: key phrases in the bio, as if marked with a highlighter ---------- */
+.bio strong { padding: 0 0.1em; background: linear-gradient(transparent 58%, rgb(224 182 76 / 0.5) 58% 92%, transparent 92%); color: var(--navy); font-weight: 500; -webkit-box-decoration-break: clone; box-decoration-break: clone; }
+
 /* ---------- Home: education and experience timelines ---------- */
 .timelines { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 4rem; }
 .timelines h2 { font-style: italic; font-weight: 400; text-align: center; }
